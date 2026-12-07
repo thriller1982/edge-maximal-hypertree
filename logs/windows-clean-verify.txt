@@ -1,0 +1,285 @@
+Windows local verification: Microsoft Windows NT 10.0.26200.0; PowerShell 7.6.8; started UTC 2026-12-07T02:19:28.3651351Z
+Verified 144 SHA256 entries
+Lean (version 4.14.0, x86_64-w64-windows-gnu, commit 410fab728470, Release)
+Python 3.12.10 (standard library only)
+Checked 95 Lean sources for allowed imports and declarations
+module=Model seconds=3.547 peak_rss_kib=180808
+module=Reversal seconds=1.031 peak_rss_kib=137828
+module=Locality seconds=0.985 peak_rss_kib=143504
+module=Locate seconds=0.828 peak_rss_kib=136152
+module=Wedge seconds=11.234 peak_rss_kib=271124
+module=Budget seconds=1.281 peak_rss_kib=138744
+module=WeightedBudget seconds=2.641 peak_rss_kib=166044
+module=Nonisolated seconds=1.313 peak_rss_kib=145300
+module=GraphCount seconds=1.984 peak_rss_kib=156144
+module=ShadowCount seconds=1.141 peak_rss_kib=143840
+module=WedgeGraph seconds=2.484 peak_rss_kib=160000
+module=Components seconds=1.734 peak_rss_kib=142232
+module=ComponentSize seconds=1.547 peak_rss_kib=143892
+module=PairSets seconds=1.735 peak_rss_kib=157728
+module=LocalAccount seconds=1.703 peak_rss_kib=158076
+module=GlobalAccount seconds=2.687 peak_rss_kib=152968
+module=Main seconds=2.735 peak_rss_kib=168140
+module=ModelAudit seconds=1.828 peak_rss_kib=159660
+module=LinearGraph seconds=3.343 peak_rss_kib=171832
+module=LinearBudget seconds=3.688 peak_rss_kib=197152
+module=LinearLocal seconds=1.625 peak_rss_kib=157524
+module=ExactGraph seconds=2.141 peak_rss_kib=162196
+module=LinearMain seconds=3.797 peak_rss_kib=169404
+'Hypertree.canon_gives_sorted' depends on axioms: [propext, Quot.sound]
+'Hypertree.reverse_semicycle' depends on axioms: [propext, Quot.sound]
+'Hypertree.component_of_tail' depends on axioms: [propext]
+'Hypertree.internal_shadow_pairs' depends on axioms: [propext, Quot.sound]
+'Hypertree.all_old' depends on axioms: [propext]
+'Hypertree.locate_new' depends on axioms: [propext]
+'Hypertree.new_or_reversed_head' depends on axioms: [propext, Quot.sound]
+'Hypertree.no_old_at_wedge_locality' depends on axioms: [propext, Quot.sound]
+'Hypertree.wedge_of_edge_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Weighted.local_bound' depends on axioms: [propext, Quot.sound]
+'Hypertree.wedge_of_edge_maximal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.new_edge_meets_nonisolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.shadow_complement_unique_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.nonisolated_ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.GraphCount.common_multiple' depends on axioms: [propext, Quot.sound]
+'Hypertree.GraphCount.wedges_graph_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.component_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.component_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.codeg_of_component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Weighted.local_ordered' depends on axioms: [propext, Quot.sound]
+'Hypertree.local_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.total_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.account_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_lower_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_lower_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_lower_ceil_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.edgeMaximal_lower_ceil_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.has_iff_literal' depends on axioms: [propext, Quot.sound]
+'Hypertree.semicycle_bounds_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.chainConnected_monotone' does not depend on any axioms
+'Hypertree.GraphCount.tally_square_cauchy' depends on axioms: [propext, Quot.sound]
+'Hypertree.GraphCount.energy_pair_identity' depends on axioms: [propext, Quot.sound]
+'Hypertree.GraphCount.sharp_energy_bound' depends on axioms: [propext, Quot.sound]
+'Hypertree.GraphCount.wedges_graph_lower_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Weighted.local_excess' depends on axioms: [propext, Quot.sound]
+'Hypertree.local_linear_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.total_linear_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_lower_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.edgeMaximal_lower_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.codeg_of_component_four_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.GraphCount.exact_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.nonisolated_ordered_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_shadow_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+module=Audit seconds=3.063 peak_rss_kib=135868
+module=StarExtension seconds=2.953 peak_rss_kib=172444
+module=FreePair seconds=1.640 peak_rss_kib=152808
+module=Completion seconds=0.828 peak_rss_kib=142068
+module=PortRolesData seconds=1.469 peak_rss_kib=155816
+module=PortRoles seconds=69.500 peak_rss_kib=441660
+module=PortShapeTable seconds=271.235 peak_rss_kib=356100
+module=PortDanger seconds=47.062 peak_rss_kib=388984
+module=PortTransfer seconds=1.219 peak_rss_kib=149940
+module=PortGeom seconds=2.734 peak_rss_kib=182100
+module=PortEncode seconds=27.688 peak_rss_kib=179532
+module=PortCollision seconds=2.343 peak_rss_kib=167428
+module=PortInverse seconds=0.875 peak_rss_kib=145076
+module=PortGuard seconds=1.719 peak_rss_kib=152716
+module=PortNetwork seconds=1.422 peak_rss_kib=160428
+module=CantorPorts seconds=1.375 peak_rss_kib=159824
+module=PortDeck seconds=1.531 peak_rss_kib=160128
+module=PortHubs seconds=1.360 peak_rss_kib=155080
+module=CloseTrail seconds=0.687 peak_rss_kib=135312
+module=PortReach seconds=2.328 peak_rss_kib=170488
+module=PortRelabel seconds=0.969 peak_rss_kib=147816
+module=BipartiteLift seconds=0.719 peak_rss_kib=144884
+module=UniqueList seconds=0.609 peak_rss_kib=140400
+module=PortalGadgets seconds=1.922 peak_rss_kib=165620
+module=GadgetSeal seconds=1.484 peak_rss_kib=153548
+module=SparseUpper seconds=1.219 peak_rss_kib=155956
+module=DenseDeck seconds=2.875 peak_rss_kib=171444
+module=PortSkeleton seconds=1.578 peak_rss_kib=157892
+module=PortDegree seconds=2.235 peak_rss_kib=174444
+module=UpperMain seconds=4.593 peak_rss_kib=185428
+module=SharpAsymptotic seconds=1.297 peak_rss_kib=153652
+module=QuantitativeUpper seconds=1.078 peak_rss_kib=149728
+module=GenDigits seconds=1.157 peak_rss_kib=156916
+module=GenPortDeck seconds=1.484 peak_rss_kib=158928
+module=GenPortHubs seconds=1.375 peak_rss_kib=155072
+module=GenPortReach seconds=0.828 peak_rss_kib=142912
+module=GenDenseDeck seconds=2.391 peak_rss_kib=167228
+module=GenPortSkeleton seconds=1.578 peak_rss_kib=154728
+module=GenPortDegree seconds=1.578 peak_rss_kib=160516
+module=GenUpper seconds=4.000 peak_rss_kib=197204
+module=SphereDigits seconds=3.234 peak_rss_kib=179752
+module=SphereUpper seconds=3.282 peak_rss_kib=175792
+module=ClippedCost seconds=3.250 peak_rss_kib=181104
+module=ClippedEnergy seconds=1.578 peak_rss_kib=155476
+module=ClippedLocal seconds=1.485 peak_rss_kib=156064
+module=ClippedMain seconds=3.250 peak_rss_kib=159380
+module=PartitionStability seconds=3.125 peak_rss_kib=178012
+module=FullShadowStability seconds=1.781 peak_rss_kib=168216
+module=MixedLocal seconds=1.468 peak_rss_kib=160708
+module=MixedGlobal seconds=1.594 peak_rss_kib=162508
+module=BadDegree seconds=1.125 peak_rss_kib=151004
+module=SmallShadow seconds=1.641 peak_rss_kib=170064
+module=EdgeStability seconds=4.640 peak_rss_kib=204068
+module=ReuseRolesData seconds=1.375 peak_rss_kib=155916
+module=ReuseRoles seconds=67.813 peak_rss_kib=441572
+module=ReuseShapeTable seconds=290.219 peak_rss_kib=356076
+module=ReuseDanger seconds=50.984 peak_rss_kib=394440
+module=ReuseTransfer seconds=1.188 peak_rss_kib=147672
+module=ReuseGeom seconds=2.421 peak_rss_kib=179676
+module=ReuseEncode seconds=28.766 peak_rss_kib=177416
+module=ReuseCollision seconds=2.469 peak_rss_kib=164884
+module=ReuseInverse seconds=0.922 peak_rss_kib=143044
+module=ReuseGuard seconds=1.875 peak_rss_kib=152044
+module=ReuseNetwork seconds=1.422 peak_rss_kib=158332
+module=ReuseReach seconds=2.328 peak_rss_kib=165348
+module=ReuseRelabel seconds=0.875 peak_rss_kib=140296
+module=DiagonalDeck seconds=1.468 peak_rss_kib=153432
+module=DiagonalDense seconds=2.188 peak_rss_kib=166528
+module=DiagonalSkeleton seconds=1.531 peak_rss_kib=154660
+module=DiagonalDegree seconds=1.578 peak_rss_kib=165516
+module=DiagonalUpper seconds=3.953 peak_rss_kib=190252
+'Hypertree.trail_vertices_nodup' depends on axioms: [propext, Quot.sound]
+'Hypertree.exists_free_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.cycleFree_size_le_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_add_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.exists_saturated_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.table_complete' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.route_precise' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.encoding_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.network_cycleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.digit_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.digit_nodup' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.digit_card' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.deck_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.deckGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.valid_vertex_close' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.cross_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.old_triples_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.sparse_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.mapGeometry' depends on axioms: [propext, Quot.sound]
+'Hypertree.cycleFree_bipartite_lift' depends on axioms: [propext, Quot.sound]
+'Hypertree.completeSeed_cycleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.one_port_sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.multiPortal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.sparse_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.skeleton_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.skeleton_cycleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.skeleton_old_sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.skeleton_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.denseDegree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.skeleton_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.parametric_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.choose_order' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.eventual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.sharp_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.conjecture10_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.scale_parametric_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.power_upper_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.power_upper_21_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.digit_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.deck_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.deckGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.skeleton_old_sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.denseDegree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.width_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.encoded_midpoint' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.APSupply.norm_midpoint_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.largest_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.exists_sphere_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.sphere_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.sphere_power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.APSupply.squared_scale_bound' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.APSupply.sphere_subexp_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.GraphCount.oneCommon_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_shadow_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.full_shadow_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.mixed_component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.global_mixed_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.poor_degree_count' depends on axioms: [propext, Quot.sound]
+'Hypertree.good_small_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.small_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_edge_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.GraphCount.clipped_pair_cost' depends on axioms: [propext, Quot.sound]
+'Hypertree.GraphCount.clipped_graph_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.local_clipped_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.total_clipped_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_shadow_tradeoff_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.saturated_lower_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.edgeMaximal_lower_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.table_complete' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.Reuse.route_precise' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.Reuse.port_share_without_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.encoding_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.network_cycleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.old_triples_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.diag_induced' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.Reuse.diagGeom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.skeleton_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.skeleton_cycleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.skeleton_old_sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.skeleton_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.denseDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.diag_skeleton_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.choose_diag_order' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.Reuse.diagonal_width_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.square_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.diagonal_sqrt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Portal.Reuse.square_scale_error' depends on axioms: [propext, Quot.sound]
+'Hypertree.Portal.Reuse.diagonal_power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+module=UpperAudit seconds=6.813 peak_rss_kib=167248
+Verified 131 axiom entries
+Independent test: wedge_budget.py
+4 exhaustive saturated 6
+5 exhaustive saturated 25
+6 12 randomized saturated
+7 12 randomized saturated
+8 12 randomized saturated
+9 12 randomized saturated
+actual saturated cores with nonzero wedge weights 19
+negative control, dense graph projection, rational envelope passed
+Independent test: threshold_weights.py
+5405 exhaustive (simple graph, threshold) inputs
+288 random dense (simple graph, threshold) inputs
+192 maximal hypergraph/threshold inputs, 28 nonzero
+negative controls passed
+Independent test: linear_error.py
+5405 exhaustive graph energy tests (each threshold)
+320 randomized graph tests; includes dense unbalanced-degree instances
+48 maximal hypergraph checks, local synthetic boundary tests, and negative coefficient control passed
+finite local arithmetic and random surplus checks passed
+degree-imbalance negative control passed
+Independent test: portal_nowrap.py
+nowrap 1 1 V 47 m 192 gadget_m 528 crossed-cell negative control OK
+nowrap 1 2 V 51 m 202 gadget_m 874 crossed-cell negative control OK
+nowrap 1 3 V 55 m 216 gadget_m 1224 crossed-cell negative control OK
+nowrap 2 3 V 139 m 1632 gadget_m 4656 crossed-cell negative control OK
+nowrap 2 7 V 155 m 1728 gadget_m 8784 crossed-cell negative control OK
+certified absent old triples 3664 one-portal exceptional candidates visited 4
+Independent test: completion_audit.py
+exhaustive free-pair accepted counts {3: 2, 4: 11, 5: 181}
+removed-cross, illegal-gadget and K4 negative controls: (24, 24)
+40 independent saturated-to-hypertree star tests; originally disconnected: 1
+exact order and edge budget checks, including scale boundaries: 1944
+Independent test: role_certificate.py
+role certificate: 96 states, 104 transitions, 8 geometric returns; deletion control passed
+Independent test: sphere_audit.py
+sphere: DFS product vs radius dynamic programming; pair checks 612615
+sphere negative controls: unequal layers and 80 unsafe-carry layers
+sphere scale/arbitrary-order exact bounds 320
+Independent test: stability_audit.py
+component monochromatic budget: 17248 exhaustive cases; disconnected negative control detected
+stability small-support pressure: 6 small shadow pairs in six larger saturated systems
+stability: 14769 exhaustive edge-disjoint-triangle graphs, 360 random bipartite graphs, 45 saturated hypergraphs; negative control detected
+Independent test: clipped_weights.py
+clipped weights: 57600 degree pairs and unclipped negative control;
+clipped weights: 1194 exhaustive/random graphs; 56 saturated systems meet the tightened bound
+Independent test: diagonal_audit.py
+shared-cell roles: 96 states, 108 transitions, 8 returns; plug-overlap deletion control passed
+shared-cell exact order and integer error: 11898 scales; wrong-residue controls passed
+shared-cell constructions: 23 both recognizers agree, crossed-cell controls passed; old seals: 13612 of which literal additions: 364
+360 port-reuse mutations create a four-window semicycle, 52 checked with literal triple-window search
+140 arm orientation flips produced six-window semicycles, 18 checked by literal search
+WINDOWS VERIFY: PASS (95 modules, 131 axiom entries, 10 independent test suites)
+END exit=0 wall_seconds=1122.920 UTC=2026-12-07T02:38:11.3216310Z

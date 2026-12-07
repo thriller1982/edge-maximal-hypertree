@@ -1,0 +1,14 @@
+\section{Formal and independent verification}
+Both asymptotic directions are formalized over the natural numbers in
+Lean 4 using only \texttt{Init}. The lower bound clears reciprocals with
+one common positive integer denominator. The upper bound verifies the
+96 oriented role states and the completeness of their transition table,
+including the 108 shared-cell transitions, then discharges the geometric return cases, the exact old-triple witnesses,
+the auxiliary completion, the density, and the arbitrary-order choice.
+\texttt{sharp\_asymptotic} proves a rational squeeze for an actual minimum
+over edge-maximal hypertrees; \texttt{conjecture10\_false} states the
+counterexamples with the original \(n(n-1)/4\) main expression.
+The structural conclusion for near-minimizers is checked separately in
+\texttt{saturated\_edge\_stability}. The strongest upper bound is \texttt{diagonal\_power\_upper}, stated as an integer-square inequality for all \(n>2601\). The real-exponent notation in this paper translates the integer parameter bounds; neither a real-number library nor a trusted
+external solver is part of the proof. Separate bounded and randomized
+checks are adversarial evidence, not premises of the theorems.

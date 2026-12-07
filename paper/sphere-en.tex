@@ -1,0 +1,48 @@
+\section{Denser ports and a smaller error term}
+The ternary choice can be replaced by the following progression-free
+sets, using the sphere construction of Behrend \cite{behrend}.
+For integers \(h,t\ge1\), consider vectors in \(\{0,\ldots,h-1\}^t\).
+Their squared norms take at most \(t h^2+1\) values. Choose a largest
+norm layer, and encode its vectors as base-\(2h\) integers to obtain
+\(D\subset[0,(2h)^t)\) of size at least \(h^t/(th^2+1)\).
+An arithmetic progression in these integers would be a coordinatewise
+midpoint relation, since sums of two digits produce no carries.
+Strict convexity of the squared norm on a fixed layer forces its
+endpoints to coincide. Thus \(D\) contains no nonconstant progression.
+
+Set \(h=2^t\). Then \(th^2+1\le2^{3t}\), so \(|D|\ge2^{t(t-3)}\)
+for \(t\ge3\). Replace \(D\) by \(\{3d,3d+1:d\in D\}\) in the
+port construction. This set is again progression-free, by comparing
+residues modulo three and then using the property of \(D\).
+Moreover, each \(d\) supplies one already paired pair of ports of
+each colour. Now the width is \(k=3\cdot2^{t(t+1)}\), with a total
+old-vertex capacity of \(4k|D|\).
+
+For large \(n\), choose the least \(t\) with \(n\le2^{2t(t-1)}\).
+Then \(n\le4k|D|\) and \(n>2^{2(t-1)(t-2)}\). The latter inequality
+makes \(50k\le n\) for sufficiently large \(t\), and the former gives
+\(n\le k^2\). As before, choose \(e\in\{0,1,2,3\}\) to obtain
+exactly \(n\) vertices. The number of digits in the expanded set is
+at most \(k\). Substituting in the same edge estimate bounds the
+one-sided error above \(n^2/8\) by \(O(k^3)\). Finally,
+\[
+ k^3=27\cdot2^{3t(t+1)}
+  \le 27 n^{3/2}2^{12t-6},
+ \qquad t=O(\sqrt{\log n}).
+\]
+This improves the upper error to
+\(O(n^{3/2}\exp(C\sqrt{\log n}))\) for an absolute constant \(C\).
+It does not assert a matching lower bound on the second term.
+
+The generic port construction, norm-layer count, no-carry argument,
+and all-order scale selection are also formalized.
+For \(n>2^{1200}\), \texttt{sphere\_completed} supplies a verified order
+\(n\) example with
+\[
+  2^{2(t-1)(t-2)}<n\le 2^{2t(t-1)},
+  \qquad 8m\le n^2+55296\cdot2^{3t(t+1)}.
+\]
+The approximation by real exponents above is just an interpretation of
+these integer inequalities. Lean additionally checks a natural-power
+bound in \texttt{sphere\_power\_upper} for every rational power
+strictly above \(3/2\).

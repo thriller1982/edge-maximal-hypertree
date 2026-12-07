@@ -1,0 +1,43 @@
+\section{截断倒数权重}
+令 \(\delta(v)\) 为完整二元影子的补图 \(G\) 中的度数。若度数为正，
+置 \(q(v)=1/\max(5,\delta(v))\)，否则置为零。记
+\(c_{ab}=|N_G(a)\cap N_G(b)|\)，并定义
+\[
+ w(ab)=\tfrac12 c_{ab}(q(a)+q(b)),\qquad
+ P_{ab}=c_{ab}q(a)q(b),\qquad W=\sum_{ab}w(ab),\quad P=\sum_{ab}P_{ab}.
+\]
+由引理~\ref{lem:wedge}，所有正权重只落在影子点对上。由于
+\(c_{ab}\) 不超过任一端点的度，也有 \(w(ab)\le1\)。
+从中点计数两步游走得到
+\[
+ 2W=\sum_{uv\in E(G)}(\delta(v)q(u)+\delta(u)q(v))
+         -\sum_v\delta(v)q(v).
+\]
+令 \(r_x=\sum_{a\in N_G(x)}q(a)\)。由柯西–施瓦茨不等式，
+\(2P\le\sum_x r_x^2\le\sum_x\delta(x)\sum_{a\in N_G(x)}q(a)^2\)。
+对正整数 \(d\)，令
+\(\phi(d)=1/\max(5,d)-\frac52/\max(5,d)^2\)。
+因为 \(\sum_v\delta(v)q(v)\le n\)，得
+\[
+ 2W-5P\ge\sum_{uv\in E(G)}
+       [\delta(v)\phi(\delta(u))+\delta(u)\phi(\delta(v))]-n.
+\]
+对正数 \(a,b\) 我们证明
+\[
+ b\phi(a)+a\phi(b)\ge2-\tfrac52(1/a+1/b).
+\]
+当 \(a,b\ge5\) 时，令 \(\gamma=b/a+a/b-2\ge0\)。
+利用 \(b/a^2+a/b^2=(1/a+1/b)(1+\gamma)\)，上式两侧之差
+恰为 \(\gamma[1-\frac52(1/a+1/b)]\ge0\)。
+当 \(a,b\le5\) 时，分别用 \((d-5)^2\ge0\) 得
+\(d/10+5/(2d)\ge1\)，即可相加。
+当 \(a\le5\le b\) 时，与 \(a=5\) 比较，两侧之差的增量为
+\((5-a)(1/(2a)-\phi(b))\ge0\)，因为
+\(1/(2a)\ge1/10\ge\phi(b)\)，后一不等式由对权重配方得到。
+交换 \(a,b\) 覆盖剩余情形。对图的所有边求和，且用
+\(\sum_{uv\in E(G)}(1/\delta(u)+1/\delta(v))\le n\)，便得
+\[
+                   W-\tfrac52P\ge |E(G)|-\tfrac74 n .
+\]
+
+\section{分量预算与有限下界}

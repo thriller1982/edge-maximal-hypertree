@@ -1,0 +1,79 @@
+\section{Stability near the minimum}
+There is also a quantitative structural consequence of the lower-bound
+argument. For a semicycle-saturated, semicycle-free \(H\) with \(n\ge4\),
+set \(E=40m+15n-5n^2\). There is a partition \(V=A\sqcup B\) such that
+\[
+\begin{split}
+ 3(|A|-|B|)^2&\le E+6n,\\
+ 6D&\le21E+168n,\\
+ m_\times&\le500(E+n).
+\end{split}
+\]
+Here \(D\) is the number of \emph{ordered} pairs on which the complement of
+the full pair shadow differs from the complete bipartite graph across
+\(A,B\), and \(m_\times\) counts hyperedges meeting both parts. Thus a
+sequence with \(m=(1/8+o(1))n^2\) has nearly equal parts, a pair shadow
+close to the union of their cliques, and only \(o(n^2)\) mixed edges.
+
+To prove this, let \(R\) be the complement of the non-isolated shadow
+\(S\) from Lemma~\ref{lem:S}, and set \(d_R=n^2-4|E(R)|\). This is
+nonnegative by the sharpened graph bound. The shadow tradeoff proved
+above, together with \(|R|+|S|=\binom n2\) (writing \(|R|\) for its
+edge count), gives \(3d_R\le E\).
+Choose a maximum-degree vertex of \(R\); let \(A\) be its neighbourhood
+and \(B\) the remaining vertices. Write \(a=|A|,b=|B|\), \(c\) for the
+number of cross edges of \(R\), and \(x=ab-c\). The number of ordered
+edges of \(R[A]\) is at most \(a\) because \(R[A]\) is a matching,
+and the number of ordered edges of \(R[B]\) is at most \(x\):
+the sum of degrees in \(B\) is at most \(ab\). Hence
+\[
+     2|R|\le n+2ab-x,\qquad
+     (a-b)^2+2x\le d_R+2n.
+\]
+The ordered distance from \(R\) to the complete bipartite graph is at
+most \(n+3x\), hence at most \((3d_R+8n)/2\).
+Every isolated hyperedge contributes a distinct within-part pair of
+\(R\). Therefore deleting from \(R\) all pairs belonging to isolated
+hyperedges to obtain the complement of the full shadow changes at most
+six times this distance in ordered pairs. This proves the first two claims.
+
+For the mixed-edge bound, it suffices to treat \(4(E+6n)\le n^2\), as
+otherwise \(m\le n^2<4(E+6n)\) by the free-pair bound. Set
+\(I=(a-b)^2\) and let \(G\) be the complement of the full shadow.
+The balance bound implies both parts have size at least \(n/4\).
+Call a vertex poor if \(8\deg_G(v)<n\); it is missing at least \(n/8\)
+of its potential cross edges. Thus at most \(8D\) ordered pairs start
+at poor vertices.
+
+For this estimate use the reciprocal degree \(q(v)=1/\delta(v)\)
+when \(\delta(v)\ge5\), and zero otherwise.
+Give an ordered shadow pair \((a,b)\) weight
+\(q(a)|N_G(a)\cap N_G(b)|\in[0,1]\), and let \(W\) be the sum.
+If \(G_o,T_o\) count the ordered edges of \(G\) and of the full shadow,
+respectively, the reciprocal count gives \(W\ge G_o-11n\).
+Also \(G_o\ge2ab-D\) and \(G_o+T_o+n=n^2\), so
+\(T_o-W\le I+2D+11n\). In a tight component of size \(t\) with
+\(16t\le n\), the codegree bound \(c\le t\) shows that a shadow pair
+starting at a nonpoor vertex has weight at most \(1/2\).
+The total number \(u\) of ordered shadow pairs in such components
+therefore satisfies \(u\le 2I+12D+22n\).
+
+In a growing tight component, a monochromatic edge after the first
+can add at most four ordered within-part shadow pairs, because of the
+shared pair. A mixed edge adds at most two such pairs. This proves
+\(2m_\times(C)+s_{\mathrm{in}}(C)\le4t+2\) in each component,
+where \(s_{\mathrm{in}}\) counts ordered within-part shadow pairs.
+Multiply by \(n\) and sum: in a small component, charge the additive
+\(2n\) to one of its shadow pairs; in a larger component \(2n\le32t\).
+There are at most \(n^2\) edges in total, so
+\[
+     2m_\times+s_{\mathrm{in}}\le4m+32n+2u.
+\]
+There are at least \(n^2/2-n\) potential ordered within-part pairs;
+at most \(D\) are missing from the shadow. Hence
+\[
+     4m_\times+n^2\le8m+66n+4u+2D.
+\]
+Using \(8m\le n^2+E\), \(I\le2(E+n)\), and \(D\le28(E+n)\) gives
+the stated bound. The finite inequalities, including the mixed-edge
+count, are formalized in \texttt{EdgeStability.lean}.

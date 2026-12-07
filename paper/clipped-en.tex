@@ -1,0 +1,47 @@
+\section{Clipped reciprocal weights}
+Let \(\delta(v)\) be the degree in the complement \(G\) of the full
+shadow. Put \(q(v)=1/\max(5,\delta(v))\) for positive degree and
+\(q(v)=0\) otherwise. Write \(c_{ab}=|N_G(a)\cap N_G(b)|\) and define
+\[
+ w(ab)=\tfrac12 c_{ab}(q(a)+q(b)),\qquad
+ P_{ab}=c_{ab}q(a)q(b),\qquad W=\sum_{ab}w(ab),\quad P=\sum_{ab}P_{ab}.
+\]
+Each unordered pair with nonzero weight is a shadow pair by
+Lemma~\ref{lem:wedge}. Also \(w(ab)\le1\) because each
+\(c_{ab}\) is at most either endpoint degree. Counting the two-step
+walks through their middle vertices gives
+\[
+ 2W=\sum_{uv\in E(G)} (\delta(v)q(u)+\delta(u)q(v))
+       -\sum_v\delta(v)q(v).
+\]
+Writing \(r_x=\sum_{a\in N_G(x)}q(a)\), we have
+\(2P\le\sum_x r_x^2\le\sum_x\delta(x)\sum_{a\in N_G(x)}q(a)^2\),
+where the last step is Cauchy--Schwarz. Put
+\(\phi(d)=1/\max(5,d)-\frac52/\max(5,d)^2\) for \(d>0\).
+Since \(\sum_v\delta(v)q(v)\le n\), these estimates imply
+\[
+ 2W-5P\ge\sum_{uv\in E(G)}
+      [\delta(v)\phi(\delta(u))+\delta(u)\phi(\delta(v))]-n.
+\]
+For all positive \(a,b\) we claim
+\[
+ b\phi(a)+a\phi(b)\ge 2-\tfrac52(1/a+1/b).
+\]
+When \(a,b\ge5\), set \(\gamma=b/a+a/b-2\ge0\).
+Then the left minus the right is
+\(\gamma[1-\frac52(1/a+1/b)]\ge0\), since the square-weighted
+sum \(b/a^2+a/b^2\) equals \((1/a+1/b)(1+\gamma)\).
+For \(a,b\le5\) the claim comes from
+\(d/10+5/(2d)\ge1\) applied twice, using \((d-5)^2\ge0\).
+For \(a\le5\le b\), compare with \(a=5\). The change in the left
+minus the right is
+\((5-a)(1/(2a)-\phi(b))\ge0\), because
+\(1/(2a)\ge1/10\ge\phi(b)\); the last inequality follows by
+completing the square in \(q\). Interchanging \(a,b\) gives the
+remaining case. Summing the claim over edges and using
+\(\sum_{uv\in E(G)}(1/\delta(u)+1/\delta(v))\le n\) yields
+\[
+                  W-\tfrac52P\ge |E(G)|-\tfrac74 n.
+\]
+
+\section{The local budget and the finite lower bound}

@@ -1,0 +1,119 @@
+\documentclass[11pt,UTF8,fontset=none]{ctexart}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={thriller1982}}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\title{边极大三均匀超树的最少边数}
+\author{thriller1982}
+\date{2026年12月7日\quad|\quad 私密研究稿\\[4pt]\small \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\pagestyle{plain}
+\maketitle
+\begin{abstract}
+记 \(f(n)\) 为 Katona–Szabó 意义下，具有 \(n\) 个顶点的边极大三均匀超树的最少边数。本文证明 \(f(n)=(1/8+o(1))n^2\)，从而推翻原猜想的下界 \(\frac12\binom n2-O(n)\)。在二元影子的补图中加权计数，得到有限下界 \(40m+15n\ge5n^2\)。上界则用共享格点的诱导匹配连接两组有序扇形结构，补成边极大超树后，对每个充分大的阶数有 \(f(n)\le n^2/8+O(n^{3/2})\)。两个渐近方向均在 Lean 4 中核验。
+\end{abstract}
+
+\section{定义与结论}
+设 \(H=(V,E)\) 为有限简单三均匀超图。一个顶点序列若至少有一个连续三元窗口，所有窗口都是 \(E\) 中互异的边，且首尾顶点不同，则称为\emph{链}。若其余条件相同而首尾顶点相同，则称为\emph{半圈}。中间顶点可以重复，窗口对应的超边不能重复。链连通要求任意两个不同顶点都同属某条链，不要求它们恰好是该链的端点。超树是链连通、且不含半圈的超图。若无法加入一条新边并仍为超树，则称边极大。加边不破坏链连通，因此边极大意味着每一条缺失三元边的加入都会产生半圈。本文的下界只需要无半圈与这一饱和条件。对 \(n\ge3\)，共点对星形结构是超树；由有限性可作极大扩张，因此最小值 \(f(n)\) 有定义。
+
+上述定义源自 Katona–Szabó \cite[定义~4、7]{ks}。正式发表的《Discrete Mathematics》猜想~10 要求 \(m\ge\frac12\binom n2-O(n)\)，与 Szabó 的 DMGT 期刊版猜想~21 \cite{sz} 及其 arXiv v5 猜想~9 \cite{szv} 是同一命题。DMGT 期刊版定理~20、22（arXiv v5 的定理~12、13）分别给出有 \(n(n-2)/4\) 条边的偶数阶构造，以及 \(k=3\) 时的下界 \(m\ge n(n-2)/12\)。Szabó 的 2022 年勘误 \cite{corr} 只更正 DMGT 定理~10 的证明，即链长至多两条边的 \(2\)-超树的边数上界；它不涉及这个猜想或以上两条界。本文证明不以这两个定理为前提。
+
+\begin{theorem}\label{thm:main}
+设 \(H\) 无半圈，且对半圈饱和。则
+\[
+5n^2\le40m+15n,\qquad m\ge\frac{n^2}{8}-\frac38n.
+\]
+\end{theorem}
+
+\section{影子与紧分量局部性}
+设 \(T\) 为所有出现在超边中的无序点对组成的二元影子。在顶点集为 \(E\) 的图中，若两条不同超边共享两个顶点，就将它们相连；该图的连通分量称为\emph{紧分量}。设 \(S\subseteq T\) 为至少有两条超边的紧分量的二元影子之并。不同紧分量的影子互不相交。含 \(t\) 条超边的紧分量至多有 \(t+2\) 个顶点和 \(2t+1\) 个影子点对：从一条边出发，每次加入一条与已加入某边共享点对的边，新的顶点最多一个，新的点对最多两个。
+
+\begin{lemma}\label{lem:S}
+图 \(R=(V,\binom V2\setminus S)\) 的每条边至多属于一个三角形，并且
+\(|S|\ge n^2/4-n\)。当 \(n\ge4\) 时还有 \(|S|\ge n^2/4-n/2\)。
+\end{lemma}
+\begin{proof}
+任意缺失三元边 \(h\) 都产生一个恰好用到 \(h\) 一次的半圈。如果 \(h\) 的某侧至少有两个旧窗口，紧挨 \(h\) 的旧窗口所在超边便不是孤立边，且与 \(h\) 共享一个点对。半圈至少有三个窗口：一个窗口不容许首尾重复，两个窗口首尾闭合时会给出同一条超边。剩下的情形只能是恰好三个窗口且 \(h\) 在中间。此时顶点序列为 \(x,a,b,c,x\)，两条旧边共享 \(\{x,b\}\)，所以二者都不是孤立边，其中任一条也与 \(h\) 共享一个点对。
+
+因此，\(R\) 中每个三角形必须是 \(H\) 的一条紧邻接孤立边，两个此类三角形不能共享点对。非空时取 \(R\) 中一个度数最大的顶点，记其度为 \(D\)。它与任一邻点的邻域交集至多含一个顶点，并集至多 \(n\)，所以任一邻点的度至多 \(n+1-D\)。其余顶点的度至多 \(D\)，故
+\[
+2|E(R)|\le D(n+1-D)+(n-D)D
+=2D(n-D)+D\le n^2/2+n.
+\]
+用 \(\binom n2\) 减去 \(|E(R)|\) 的上界即得第一式。空图情形直接成立。
+对更强的界，若 \(R\) 无三角形，邻点度数的上限为 \(n-D\)，从而 \(|E(R)|\le D(n-D)\le n^2/4\)。
+否则删去任一三角形的三个顶点；外部每个顶点至多与它的一个顶点相邻，所以删去的边至多 \(n\) 条。
+\(n=4,5,6\) 时，剩余图的边数分别不超过 \(0,1,3\)，结论成立。
+\(n\ge7\) 时归纳得 \(|E(R)|\le n+(n-3)^2/4\le n^2/4\)，推出所要的更强界。
+\end{proof}
+
+\begin{lemma}\label{lem:wedge}
+设 \(G=(V,\binom V2\setminus T)\)。若不同的 \(a,b\) 在 \(G\) 中有共同邻点 \(x\)，则 \(ab\in T\)，\(x\) 属于 \(ab\) 所属紧分量的顶点集，且该紧分量至少含三条超边。
+\end{lemma}
+\begin{proof}
+缺失三元边 \(h=\{x,a,b\}\) 除 \(ab\) 外不含其他旧影子点对。如果 \(h\) 在新半圈内部，它与两侧旧窗口将分别共享两个不同的影子点对，矛盾。因此 \(h\) 是首窗口或尾窗口；必要时反转整个序列，令 \(h\) 为首窗口。首窗口与次窗口只能共享 \(ab\)，故可写成 \(x,a,b\)，其中 \(a,b\) 可交换。半圈尾顶点也是 \(x\)。所有旧窗口连续排列，因此含 \(ab\) 的次窗口和含 \(x\) 的尾窗口属于同一紧分量。若只有两个旧窗口，序列必为 \(x,a,b,c,x\)，最后一个旧窗口给出 \(bx\in T\)，矛盾。
+\end{proof}
+
+\input{clipped-zh.tex}
+
+设影子点对 \(ab\) 的紧分量有 \(t\ge2\) 条边，令 \(c\) 为它在 \(G\) 中的共同邻点数。我们有 \(c\le t-2\)。只需考虑 \(c>0\)。
+取引理~\ref{lem:wedge} 中的见证，必要时交换 \(a,b\)。前两个旧窗口可写为 \(abu\) 和 \(buv\)。
+这四个顶点互异，因为剩下的唯一可能 \(v=a\) 会让两个相邻窗口相同。
+每个共同邻点都在该紧分量中，并且不能是 \(a,b,u,v\) 当中的任何一个：\(u,v\) 都通过旧影子点对与 \(a\) 或 \(b\) 相邻。
+紧分量至多有 \(t+2\) 个顶点，故结论成立。
+
+由 \(cq(a),cq(b)\in[0,1]\) 可知
+\[
+2w(ab)\le1+c^2q(a)q(b)\le1+(t-2)P_{ab}.
+\]
+第一式就是 \((1-cq(a))(1-cq(b))\ge0\)。对 \(t\ge2\) 且有 \(s\) 个影子点对的紧分量，记超额为 \(E_C=4s+W_C-10t\)。
+\(t=2\) 时权重为零；\(t=3,4\) 时，由上面的共同邻点数估计，分别有 \(W_C\le7/5,18/5\)，所以 \(E_C\le0\)。
+若 \(E_C>0\)，则必有 \(s=2t+1\)、\(t\ge5\)，且 \(W_C\le s\) 给出 \(E_C\le5\)。
+对所有点对求和，得到
+\[
+(t-2)P_C\ge 2W_C-s=2E_C+2t-9.
+\]
+上式推出 \(\tfrac52P_C\ge E_C\)，因为 \(5\le t\le7\) 时 \((t-7)E_C\le0\)，而 \(t>7\) 时由 \(E_C\le5\)，也有 \((t-7)E_C\le5t-45/2\)。
+单边分量无需补偿，故 \(3|S|+|T|+W\le10m+\tfrac52P\)。
+利用 \(|T|+|E(G)|=\binom n2\) 和引理~\ref{lem:S} 的更强界，当 \(n\ge4\) 时，
+\[
+10m\ge3|S|+\binom n2-\tfrac74 n\ge\tfrac54n^2-\tfrac{15}{4}n.
+\]
+这就是线性误差下界；\(n\le3\) 时该不等式直接成立。
+在代入 \(|S|\) 的下界以前，证明还给出 \(40m+9n\ge12|S|+2n^2\)，定量限制了近极值例子的非孤立影子大小。
+
+\input{upper-zh.tex}
+\input{sphere-zh.tex}
+\input{diagonal-zh.tex}
+\input{stability-zh.tex}
+\input{check-zh.tex}
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{ks} G.\,Y. Katona and P.\,G.\,N. Szabó.
+Bounds on the number of edges in hypertrees.
+\emph{Discrete Mathematics} 339 (2016), 1884--1891.
+\href{https://doi.org/10.1016/j.disc.2016.01.004}{doi:10.1016/j.disc.2016.01.004}.
+\bibitem{sz} P.\,G.\,N. Szabó.
+Bounds on the number of edges of edge-minimal, edge-maximal and \(l\)-hypertrees.
+\emph{Discussiones Mathematicae Graph Theory} 36 (2016), 259--278.
+\href{https://doi.org/10.7151/dmgt.1855}{doi:10.7151/dmgt.1855}.
+\bibitem{szv} P.\,G.\,N. Szabó. Preprint version 5 of \cite{sz}.
+\href{https://arxiv.org/abs/1406.2714v5}{arXiv:1406.2714v5}.
+\bibitem{corr} P.\,G.\,N. Szabó.
+Corrigendum to \cite{sz}.
+\emph{Discussiones Mathematicae Graph Theory} 42 (2022), 315--316.
+\href{https://doi.org/10.7151/dmgt.2253}{doi:10.7151/dmgt.2253}.
+\bibitem{behrend} F.~A. Behrend.
+On sets of integers which contain no three terms in arithmetical progression.
+\emph{Proceedings of the National Academy of Sciences} 32 (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\end{thebibliography}
+\endgroup
+\end{document}

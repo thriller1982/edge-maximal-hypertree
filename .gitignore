@@ -1,0 +1,33 @@
+# Lean, Lake and local verification
+*.olean
+*.ilean
+*.olean.*
+*.ilean.*
+*.c
+*.o
+*.obj
+.lake/
+lake-packages/
+.clean.*/
+.verify-win-*/
+.toolchain/
+.build-logs/
+# TeX caches and by-products; release PDFs and authored TeX are tracked
+.paper-build/
+.tectonic/
+latex-cache/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.xdv
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# Other local artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

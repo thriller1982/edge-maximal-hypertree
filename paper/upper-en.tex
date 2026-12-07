@@ -1,0 +1,206 @@
+\section{The matching construction}
+We now construct edge-maximal hypertrees for every sufficiently large order.
+Throughout this section, a legal walk has every three-vertex window in the
+hypergraph, and it is nonbacktracking if consecutive windows are distinct.
+In a semicycle-free hypergraph any such walk has distinct vertices: at the
+first repeated vertex, take the segment from its first occurrence to its
+repeat. The segment has distinct internal vertices and at least four positions.
+Its only possible repeated windows would be the two consecutive windows
+of a four-position segment, which nonbacktracking forbids. Thus a repetition
+would give a semicycle.
+
+\subsection{Ports, hubs and five families of edges}
+Put \(k=3^j\) and let \(D\subseteq[0,k)\) consist of the integers with
+\(j\) ternary digits in \(\{0,1\}\). Write \(s=|D|=2^j\).
+If \(d+d'=2d''\) with all three in \(D\), comparison of the least
+significant ternary digits forces those digits to agree. Dividing after
+removing that digit and inducting proves \(d=d'=d''\).
+
+There are two sides, \(A\) and \(B\). On each side \(\sigma\) take
+disjoint sets of labels \(Z_\sigma,W_\sigma,Q_\sigma\), with the first
+two indexed by \([0,3k)\) and the third by \([k,2k)\).
+Use one extra label \(v\), distinct from all of them. For each \(q\)
+in the latter range and \(d\in D\), the pair
+\[
+    (z_{\sigma,q-d},w_{\sigma,q+d})
+\]
+is a port of colour \(q_\sigma\). The two coordinates determine its
+colour and digit. At a fixed colour the ports form a matching, and
+neither crossed cell of two different ports of that colour is a port:
+indeed, if \((q-d,q+d')=(q'-d'',q'+d'')\), then
+\(d+d'=2d''\). Thus every colour class is an induced matching in
+the same-side port graph.
+
+Pair the ports of each colour arbitrarily. Select exactly \(r\le ks/2\)
+pairs on each side, and give each selected pair a separate \emph{hub}
+\(\{a,b\}\) of two new vertices, one vertex for each port of the pair.
+Call these \(N=4r\) vertices old; all other labels are portal vertices.
+Fix an ordering of the hubs within each side. The base hypergraph
+\(H_0\) comprises the following edges:
+\begin{enumerate}
+\item \emph{Backbone}: \(\{v,z,w\}\) for each port cell \((z,w)\) and
+each cross cell in \(Z_A\times W_B\) or \(Z_B\times W_A\).
+\item \emph{Plug}: \(\{z,w,q\}\) for each port of colour \(q\).
+\item \emph{Arm}: for the old vertex \(a\) attached to a port
+\((z,w)\) of colour \(q\), use \(\{w,q,a\}\) on side \(A\) and
+\(\{z,q,a\}\) on side \(B\).
+\item \emph{Hub edge}: \(\{q,a,b\}\) for each hub of colour \(q\).
+\item \emph{Fan}: \(\{a,b,x\}\) for every hub \(\{a,b\}\) and each
+old vertex \(x\) of a later hub in the same side.
+\end{enumerate}
+
+\subsection{The base is semicycle-free}
+Two distinct windows can be consecutive only at the following overlaps.
+Here \(r_0\) denotes the arm coordinate \(w\) on side \(A\) or \(z\)
+on side \(B\); the subscript is not a hub count.
+\[
+\begin{array}{c|l}
+\text{families of the two windows}&\text{shared pair}\\ \hline
+\text{backbone, backbone}&vz\text{ or }vw\\
+\text{backbone, plug}&zw\text{ of that plug}\\
+\text{plug, arm}&r_0q\text{ of that arm}\\
+\text{arm, hub}&qa\text{ of that arm}\\
+\text{hub, fan}&ab\text{ of that hub}\\
+\text{fan, fan}&ab\text{ of their common hub}
+\end{array}
+\]
+The role classes are disjoint. Different plugs cannot share a cell because
+the two coordinates determine the colour, nor a pair with a colour because
+the ports of a colour form a matching. The same uniqueness and the
+one-to-one assignment of ports to old vertices rule out additional arm
+overlaps. Cross pairs of different fans cannot coincide: that would
+require their two distinct hubs to occur in both orders. These observations
+also rule out the other cases in the table.
+
+If a walk has no backbone window, it stays in one hub network or in a
+single unused plug. The only arm--hub--arm block reads
+\((r_a,a,q,b,r_b)\) or its reverse: the two overlap pairs must be
+\(aq,bq\). Its exterior arm labels \(r_a,r_b\) are distinct by the
+matching property, and the block cannot be extended on either end.
+A plug--arm--hub segment, read in that order, reaches the ordered old
+pair of its hub and can append at most one fan leaf: the last pair
+then includes the leaf, so no further window can use it. Two adjacent
+fan windows alone have their common hub pair in the middle, different
+leaves at the ends, and no possible extension. These cases and their
+subwalks exhaust the table without backbone windows. They have no
+repeated vertex. In particular, no such walk joins distinct plugs.
+
+The backbone is the lift about \(v\) of a bipartite graph on the \(Z\)
+and \(W\) labels. A backbone block contains \(v\) only once:
+two appearances at distance at most two violate distinctness of a window;
+at distance three they repeat consecutive windows; at greater distance
+a window between them lacks \(v\). Thus it has at most three windows.
+The only remaining possible repetition would be a distance-four equality
+of its ends, giving a triangle in the bipartite graph of cells, impossible.
+There is a unique backbone block in any walk that visits the backbone,
+because otherwise a plug-to-plug route through arms would be required.
+A lone plug cannot connect two backbone windows: the overlap at both ends
+would have to be the same cell pair.
+When it has a plug on both ends, it has exactly three windows: each
+end overlap must omit \(v\), which fails with two windows, and one
+window would force the same plug twice. Its vertex order must be
+\((z,w,v,z',w')\) or \((w,z,v,w',z')\); the middle window uses the crossed cell.
+
+Read away from the backbone. An ordered pair \((z,w)\) can continue
+from a plug into an arm only on side \(A\), and \((w,z)\) can do so
+only on side \(B\). The orientations read \emph{away} from the two
+ends of a three-window block are opposite. Hence old vertices on opposite
+ends lie in different sides. Any two visited colours must be distinct:
+for different sides their label sets are disjoint; within one side the
+middle crossed cell forbids two ports of the same colour. All other
+possible labels outside the backbone block are old vertices occurring
+without repetition along each end route. This proves nonbacktracking
+walks in \(H_0\) do not repeat vertices, so \(H_0\) is semicycle-free.
+
+\subsection{Every omitted old triple is sealed}
+Call a missing triple \emph{sealed} if adding it creates a semicycle.
+For a missing triple all of whose vertices are on one side, let \(x\)
+be its vertex in the earliest hub, with partner \(x'\). There is only
+one such vertex: if the triple contains that hub, it is already a fan
+edge. Writing the other two vertices as \(y,z\), the two fan edges
+give \((y,x',x,z)\), and appending \(y\) seals the triple.
+
+For a mixed triple write \(x\) for the single vertex on one side, and
+\(a,b\) for the required arrival pair on the opposite side. If \(x\)
+is on side \(B\), take the port attached to its hub partner \(x'\),
+and read
+\[
+    x,x',q_B,z_B,w_B,v,z_A,w_A,q_A,
+    \quad\text{then the two endpoints of the destination hub.}
+\]
+If \(x\) is on side \(A\), interchange the sides and the \(z,w\)
+orders. The three backbone windows are present because the middle
+cell is cross-side. Entering by either destination port allows either
+orientation of its hub pair. If \(a,b\) are from different hubs,
+take the earlier hub, end through its desired endpoint and append the
+desired later vertex as a fan leaf. This realizes the pair in one
+orientation. The old walk is nonbacktracking and has distinct vertices,
+so appending \(x\) seals the mixed triple.
+
+\subsection{Sparse completion and the exact number of vertices}
+For each original portal vertex \(x\), let \(A_x\) be its set of old
+neighbours in the pair shadow of \(H_0\) and \(B_x=O\setminus A_x\),
+where \(O\) is the old vertex set. Introduce two private fresh labels
+\(u_x,w_x\), and add the edges
+\[
+   \{u_x,w_x,a\}\ (a\in O),\qquad \{u_x,x,b\}\ (b\in B_x).
+\]
+Each gadget is a lift about \(u_x\) of a bipartite graph between
+\(\{x,w_x\}\) and \(O\), so is semicycle-free by the backbone argument.
+Its pair shadow is disjoint from that of \(H_0\): the only pairs not
+using private labels are \(xb\) with \(b\in B_x\). Different gadgets
+have disjoint pair shadows. Thus every semicycle in their union would
+stay in one piece, which is impossible.
+
+For a triple with two old vertices and one private label, the common-pair
+star in that gadget seals it. For one original portal \(x\) and two
+old vertices in \(B_x\), the partial star seals it as well. If
+\(a\in A_x\), \(b\in B_x\), the sequence
+\((a,w_x,u_x,b,x,a)\) seals \(\{a,b,x\}\). Thus only original
+portals with both old endpoints in \(A_x\) can contribute such new edges.
+At a fixed portal value, each digit gives at most one relevant port:
+this is immediate from \(q-d\), \(q+d\), and \(q\) for the respective
+coordinate classes. Each attached old vertex has its own port and exactly
+two original portal neighbours. Thus \(|A_x|\le s\); in particular,
+at most \(Ps^2\) of these triples can be added if there are \(P\)
+original portals.
+
+Take any maximal semicycle-free extension of the union on its fixed
+vertex set; one exists by finiteness. No sealed triple can be added.
+Consider just the edges of the extension with at least two portal
+vertices. In any nonempty semicycle-free hypergraph a longest trail has
+a final pair contained in just its last edge. If a different edge through
+that pair were not in the trail, appending it would extend the trail.
+If it were an earlier window, the final vertex of the trail would already
+occur earlier, contrary to the no-repetition property. Removing
+the last edge and iterating assigns distinct shadow pairs to the edges.
+In this subhypergraph every shadow pair contains a portal, so with
+\(3P\) portals the number of such edges is at most \(2(3P)(N+3P)\),
+even if pairs are counted with order.
+
+To enforce chain-connectivity, finally add a common pair of fresh vertices
+\(u,w\) and all edges \(\{u,w,x\}\) for vertices \(x\) of the extension.
+This star has disjoint pair shadow from the extension and no nonbacktracking
+chain of three windows. Any old pair lies on a two-window chain using
+\(u,w\); pairs involving the fresh vertices are covered as well.
+Missing triples with one fresh vertex are sealed by the same star,
+and all triples containing both fresh vertices are already edges.
+This produces an edge-maximal hypertree.
+
+There are \(2r(r-1)\le N^2/8\) fan edges, and at most
+\(18k^2+4ks+6r\) other base edges. With \(P=14k+1+e\), where
+\(0\le e\le3\) allows unused portal labels, the final order is
+\(n=N+3P+2\). The gadgets cost at most \(2PN\) edges, and the final
+star costs \(N+3P\). For each sufficiently large \(n\), take the least
+\(j\ge1\) with \(2\cdot6^j\ge n\), and choose \(e\) so that
+\(N=n-3P-2\equiv0\pmod 4\); the four values of \(3e\bmod4\)
+cover the residues. Then \(N/n\to1\) and \(N/4\le ks/2\), as required.
+Here \(k=\Theta(n^{\log_6 3})\) and \(s^2=O(n)\). The edge
+estimates above give
+\[
+       m\le \frac{n^2}{8}+O\!\left(n^{1+\log_6 3}\right).
+\]
+Together with Theorem~\ref{thm:main}, this proves
+\(\lim_{n\to\infty} f(n)/n^2=1/8\). In particular, for any fixed
+linear-error constant \(L\), all sufficiently large orders admit a
+counterexample to the conjectured bound \(\frac12\binom n2-Ln\).

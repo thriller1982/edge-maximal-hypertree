@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={thriller1982}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sh}{\partial_2}
+\newcommand{\codeg}{\operatorname{codeg}}
+\title{The minimum size of edge-maximal \(3\)-uniform hypertrees}
+\author{thriller1982}
+\date{7 December 2026 \quad|\quad Private research draft\\[4pt]\small \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f(n)\) be the minimum number of edges in an edge-maximal \(3\)-uniform hypertree of order \(n\), in the sense of Katona and Szabó. We prove \(f(n)=(1/8+o(1))n^2\), disproving the conjectured lower bound \(\frac12\binom n2-O(n)\). A weighted count in the complement of the pair shadow gives the finite lower bound \(40m+15n\ge5n^2\). For the upper bound, we connect two systems of ordered fans by a network of induced matchings with shared cells, then complete it to edge-maximality. The resulting upper bound is \(f(n)\le n^2/8+O(n^{3/2})\) for every sufficiently large order. Both asymptotic directions are verified in Lean 4.
+\end{abstract}
+
+\section{Definitions and statement}
+Let \(H=(V,E)\) be a finite simple \(3\)-uniform hypergraph. A vertex sequence gives a \emph{chain} if it has at least one triple window, the windows are distinct members of \(E\), and its first and last vertices differ. A \emph{semicycle} has the same window conditions but equal first and last vertices. Intermediate vertex repetition is allowed; repeated edges are not. Chain-connectivity asks that each pair of distinct vertices belongs to some chain, not that the two vertices be its endpoints. A hypertree is chain-connected and semicycle-free. An edge-maximal hypertree is one to which no triple can be added while preserving the hypertree property. Since addition preserves chain-connectivity, each missing triple must create a semicycle. The lower bound needs only this saturation condition and semicycle-freeness. For \(n\ge3\), a common-pair star is a hypertree; a maximal extension exists by finiteness, so the minimum \(f(n)\) is defined.
+
+The framework is from Katona--Szabó \cite[Definitions~4 and~7]{ks}. Their journal Conjecture~10 asks for \(m\ge\frac12\binom n2-O(n)\), the same statement as Conjecture~21 of Szabó's DMGT journal article \cite{sz} and Conjecture~9 of its arXiv v5 \cite{szv}. Theorems~20 and~22 in the DMGT article (Theorems~12 and~13 in arXiv v5) give, respectively, an even-order example with \(n(n-2)/4\) edges and, at \(k=3\), the lower bound \(m\ge n(n-2)/12\). Szabó's 2022 corrigendum \cite{corr} only repairs the proof of DMGT Theorem~10, an upper bound for \(2\)-hypertrees, whose chains have length at most two. It does not amend the conjecture or the two bounds just cited. Neither result is a premise of our proof.
+
+\begin{theorem}\label{thm:main}
+Let \(H\) be semicycle-free and saturated with respect to semicycles. Then
+\[
+5n^2\le40m+15n,\qquad m\ge\frac{n^2}{8}-\frac38 n.
+\]
+\end{theorem}
+
+\section{Shadows and localisation}
+Let \(T=\sh H\) denote the set of pairs lying in an edge. Two distinct edges are \emph{tight adjacent} when they share two vertices. A tight component is a connected component of this adjacency graph on \(E\). Let \(S\subseteq T\) be the pairs in tight components with at least two edges. Different components have disjoint pair shadows. A component with \(t\) edges has at most \(t+2\) vertices and at most \(2t+1\) shadow pairs: start with one edge and repeatedly adjoin an edge sharing a pair with some previous edge.
+
+\begin{lemma}\label{lem:S}
+The graph with edges \(\binom V2\setminus S\) has at most one triangle through any edge, and \(|S|\ge n^2/4-n\). For \(n\ge4\) we also have \(|S|\ge n^2/4-n/2\).
+\end{lemma}
+\begin{proof}
+Every missing triple \(h\) creates a semicycle, which must use \(h\) exactly once. If there are two old windows on one side of \(h\), the old window immediately next to \(h\) is non-isolated and shares a pair with \(h\). Otherwise the only remaining case has exactly three windows and \(h\) in the middle. A semicycle has at least three windows, since one window cannot have repeated endpoints and with two windows closure would make both windows equal. In the middle case its vertex sequence is \(x,a,b,c,x\). The two old edges share \(\{x,b\}\), so each is non-isolated; again an old non-isolated edge shares a pair with \(h\).
+
+Thus a triangle outside \(S\) must be a triple of \(H\), isolated in the tight adjacency graph. Two such triangles cannot share a pair. For the numerical claim put \(R=(V,\binom V2\setminus S)\) and choose a vertex of maximum degree \(D\), if \(V\ne\varnothing\). For each of its \(D\) neighbours the union of the two neighbourhoods has size at most \(n\) and their intersection has size at most one. The neighbour's degree is therefore at most \(n+1-D\). All other degrees are at most \(D\). It follows that
+\[
+2|E(R)|\le D(n+1-D)+(n-D)D=2D(n-D)+D\le n^2/2+n .
+\]
+Subtracting from \(\binom n2\) gives the first numerical bound (the empty graph case is immediate). For the sharper bound, if \(R\) is triangle-free then the neighbour-degree cap is \(n-D\) instead of \(n+1-D\), so \(|E(R)|\le D(n-D)\le n^2/4\). Otherwise remove the vertices of a triangle. An outside vertex has at most one neighbour in that triangle, so at most \(n\) edges were removed. For \(n=4,5,6\) the residual graph has at most \(0,1,3\) edges, respectively. For \(n\ge7\), induction gives \(|E(R)|\le n+(n-3)^2/4\le n^2/4\). This proves the sharper bound.
+\end{proof}
+
+\begin{lemma}\label{lem:wedge}
+Put \(G=(V,\binom V2\setminus T)\). If distinct \(a,b\) have a common neighbour \(x\) in \(G\), then \(ab\in T\). In addition, \(x\) is a vertex of the tight component of \(ab\), and that component has at least three edges.
+\end{lemma}
+\begin{proof}
+The missing triple \(h=\{x,a,b\}\) has no old shadow pair except possibly \(ab\). In a semicycle created by \(h\), an interior position for \(h\) would force the two distinct overlaps with its old neighbours to be shadow pairs. Consequently \(h\) is at an endpoint. Reverse the sequence if necessary to put \(h\) first. Up to swapping \(a,b\), the first window starts \(x,a,b\), because its overlap with the next window is necessarily \(ab\). The last vertex is \(x\). All old windows are consecutive and lie in one tight component, including both the second window containing \(ab\) and the last window containing \(x\). At least two old windows occur by the three-window minimum. With only two, the sequence would be \(x,a,b,c,x\), whose last old window gives \(bx\in T\), contradiction.
+\end{proof}
+
+\input{clipped-en.tex}
+
+For a shadow pair \(ab\) in a component on \(t\) edges, its \(G\)-codegree \(c\) satisfies \(c\le t-2\) if \(t\ge2\). It suffices to consider \(c>0\). Take the witness from Lemma~\ref{lem:wedge}. After possibly swapping \(a,b\), its first two old windows are \(abu\) and \(buv\). The four vertices \(a,b,u,v\) are distinct: the only additional possibility \(v=a\) would repeat the first window. Every common neighbour in \(G\) lies in this component and avoids these four vertices: \(u\) and \(v\) each share an old pair with \(a\) or \(b\). There are at most \(t+2\) component vertices, proving the cap.
+
+Since \(cq(a),cq(b)\in[0,1]\),
+\[
+2w(ab)\le1+c^2q(a)q(b)\le1+(t-2)P_{ab}.
+\]
+The first inequality is \((1-cq(a))(1-cq(b))\ge0\). In a component with \(t\ge2\) and \(s\) shadow pairs, write \(E_C=4s+W_C-10t\).
+At \(t=2\) the weights vanish; at \(t=3,4\) the improved cap gives respectively \(W_C\le7/5,18/5\), so \(E_C\le0\).
+If \(E_C>0\), necessarily \(s=2t+1\), \(t\ge5\) and \(E_C\le5\).
+Summing the pair inequality gives
+\[
+(t-2)P_C\ge 2W_C-s=2E_C+2t-9.
+\]
+Consequently \(\tfrac52P_C\ge E_C\), because \((t-7)E_C\le 5t-45/2\): for \(5\le t\le7\) the left side is nonpositive, and for \(t>7\) use \(E_C\le5\). Singletons need no charge. Thus \(3|S|+|T|+W\le10m+\tfrac52P\). For \(n\ge4\), using \(|T|+|E(G)|=\binom n2\) and the sharper bound of Lemma~\ref{lem:S},
+\[
+10m\ge3|S|+\binom n2-\tfrac74 n\ge\tfrac54n^2-\tfrac{15}{4}n.
+\]
+This proves the linear-error bound; it is immediate for \(n\le3\).
+The argument before bounding \(|S|\) also gives \(40m+9n\ge12|S|+2n^2\), which quantifies the possible shadow size of a near-extremal example.
+
+\input{upper-en.tex}
+\input{sphere-en.tex}
+\input{diagonal-en.tex}
+\input{stability-en.tex}
+\input{check-en.tex}
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{ks} G.\,Y. Katona and P.\,G.\,N. Szabó.
+Bounds on the number of edges in hypertrees.
+\emph{Discrete Mathematics} 339 (2016), 1884--1891.
+\href{https://doi.org/10.1016/j.disc.2016.01.004}{doi:10.1016/j.disc.2016.01.004}.
+\bibitem{sz} P.\,G.\,N. Szabó.
+Bounds on the number of edges of edge-minimal, edge-maximal and \(l\)-hypertrees.
+\emph{Discussiones Mathematicae Graph Theory} 36 (2016), 259--278.
+\href{https://doi.org/10.7151/dmgt.1855}{doi:10.7151/dmgt.1855}.
+\bibitem{szv} P.\,G.\,N. Szabó. Preprint version 5 of \cite{sz}.
+\href{https://arxiv.org/abs/1406.2714v5}{arXiv:1406.2714v5}.
+\bibitem{corr} P.\,G.\,N. Szabó.
+Corrigendum to \cite{sz}.
+\emph{Discussiones Mathematicae Graph Theory} 42 (2022), 315--316.
+\href{https://doi.org/10.7151/dmgt.2253}{doi:10.7151/dmgt.2253}.
+\bibitem{behrend} F.~A. Behrend.
+On sets of integers which contain no three terms in arithmetical progression.
+\emph{Proceedings of the National Academy of Sciences} 32 (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\end{thebibliography}
+\endgroup
+\end{document}

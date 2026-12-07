@@ -1,0 +1,60 @@
+\section{The sharper upper bound by sharing cells}\label{sec:diagonal}
+The progression-free set can be eliminated by allowing different colours
+to share a cell. The following bound holds for every sufficiently large
+integer order:
+\begin{equation}\label{eq:diagonal}
+    f(n)\le \frac{n^2}{8}+O(n^{3/2}).
+\end{equation}
+
+Fix an integer \(k\ge1\). Retain the role classes and the five edge
+families of the matching construction. On each side the only same-side
+cells are \((z_i,w_i)\) for \(0\le i<2k\). Put a plug
+\(\{z_i,w_i,q\}\) on every such cell for each of the \(k\) colours of its
+side. All crosses between the two sides on active coordinates are cells,
+as before. For each colour there are \(k\) possible hubs on each side:
+pair rows \(2j,2j+1\) for \(0\le j<k\), always within that colour.
+Use any initial \(r\le k^2\) hubs per side in a fixed order. At a fixed
+colour the ports are still a matching, and no crossed cell between two
+different rows of this matching is present on that side.
+
+The only new possible consecutive windows are two distinct plugs sharing
+\(z_iw_i\). They read \((q,z_i,w_i,q')\) or
+\((q,w_i,z_i,q')\), where \(q\ne q'\). Each end pair already contains
+a colour. It cannot meet the backbone or another plug: a colour and a
+row coordinate specify a unique plug. If an arm attaches, its coordinate
+must be \(w_i\) on side \(A\) and \(z_i\) on side \(B\). The two
+end pairs use different coordinate types but lie on the same side, so
+at most one arm attaches. Beyond that arm there can be only the hub
+edge and at most one fan leaf, as in the old overlap table; once the
+arm enters the hub with overlap \(qa\), the next pair is the two old
+vertices. The whole walk in this case has distinct vertices: the
+original block contains distinct coordinates and colours, and the
+continuation adds only distinct old vertices. All walks without a
+plug--plug step are covered by the previous proof. In particular, a
+backbone block between two plugs of the same colour would still need
+a forbidden crossed cell. This proves semicycle-freeness with the
+shared cells. The old-triple witnesses are unchanged: same-side
+witnesses use only fans, and mixed witnesses use a cross-side cell
+and the two assigned plugs at its ends.
+
+Reserve \(P=14k+1+e\) original portal labels, with \(0\le e\le3\);
+some are unused in the base. A coordinate label has at most \(k\)
+old neighbours (at most one assigned port per colour), and a colour
+has at most \(2k\) old neighbours. There are \(4k^2\) plugs in total,
+at most \(8k^2+4k\) backbone edges, and \(6r\) arm and hub edges.
+The earlier completion therefore contributes at most
+\[
+  2PN+P(2k)^2+2(3P)(N+3P)+(N+3P),\qquad N=4r.
+\]
+The first two terms count the private gadgets and potentially unsealed
+triples with one original portal and two old vertices; the last two
+are the multiportal budget and the final star.
+
+Given \(n\), take \(k=\lceil\sqrt n\rceil\) and select \(e\) so
+\(n-3P-2\equiv0\pmod4\). For all sufficiently large \(n\),
+\(N=n-3P-2\ge0\) and \(r=N/4\le k^2\). Thus the construction
+has exactly \(n\) vertices. The fans cost at most \(N^2/8\le n^2/8\).
+All other terms are \(O(k^2+kn+k^3)=O(n^{3/2})\), proving
+\eqref{eq:diagonal}. The Lean certificate proves the corresponding
+integer-square inequality for every \(n>2601\); it uses a looser
+degree cap for the same construction.
