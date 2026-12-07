@@ -1,4 +1,8 @@
-import PortSkeleton
+module
+
+public import PortSkeleton
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -177,7 +181,7 @@ theorem denseDegree {j r e:Nat} (B:r≤deckWidth j*deckSize j) :
   have bound : ∀ a∈L,F a<99*deckWidth j := by
     intro a ha
     unfold F
-    rw [dif_pos ha]
+    rw [dite_eq_left ha]
     let w := W a ha
     have hp:=((denseDeck j r e B).hub_port w.h w.h_mem w.f).1
     obtain ⟨p,hp,E⟩:=(denseDeck_port_mem B).mp hp
@@ -193,14 +197,14 @@ theorem denseDegree {j r e:Nat} (B:r≤deckWidth j*deckSize j) :
   have injection : ∀ a∈L,∀ b∈L,F a=F b→a=b := by
     intro a ha b hb eq
     unfold F at eq
-    rw [dif_pos ha,dif_pos hb] at eq
+    rw [dite_eq_left ha,dite_eq_left hb] at eq
     apply degreeCode_inj (W a ha) (W b hb) _ eq
     intro p hp q hq f en
     obtain ⟨u,hu,rfl⟩:=(denseDeck_port_mem B).mp hp
     obtain ⟨v,hv,rfl⟩:=(denseDeck_port_mem B).mp hq
     cases f <;> simp only [otherCoord,mapPort] at en ⊢ <;>
       unfold S O P at en <;> rw [sparse_dense,sparse_dense] at en <;> rw [en]
-  have nd : L.Nodup := (List.nodup_range _).filter _
+  have nd : L.Nodup := (List.nodup_range (n := _)).filter _
   have ndF : (L.map F).Nodup := List.pairwise_map.mpr
     (nd.imp_of_mem (fun a b hne e=>hne (injection _ a _ b e)))
   have len := length_le_mem (L.map F) (List.range (99*deckWidth j)) ndF (by
@@ -290,7 +294,7 @@ theorem denseDegree_exact {j r e:Nat} (B:r≤deckWidth j*deckSize j) :
     rw [eq] at T
     refine ⟨p,hp,eq,?_,atPort_unmap (sparse_dense O P) T⟩
     unfold F
-    rw [dif_pos ha,eq,unmap_port (sparse_dense O P)]
+    rw [dite_eq_left ha,eq,unmap_port (sparse_dense O P)]
   have good : ∀ a∈L,F a∈ternaryDigits (j+1) := by
     intro a ha
     obtain ⟨p,hp,_,eq,_⟩:=recover a ha
@@ -305,7 +309,7 @@ theorem denseDegree_exact {j r e:Nat} (B:r≤deckWidth j*deckSize j) :
       e1.trans ((congrArg _ X).trans f1.symm)
     obtain ⟨hs,fs⟩:=((denseDeck j r e B).port_unique _ (W a ha).h_mem _ (W b hb).h_mem _ _ EQ)
     rw [(W a ha).old,(W b hb).old,hs,fs]
-  have nd : L.Nodup := (List.nodup_range _).filter _
+  have nd : L.Nodup := (List.nodup_range (n := _)).filter _
   have ndF : (L.map F).Nodup := List.pairwise_map.mpr
     (nd.imp_of_mem (fun a b hne e=>hne (injection _ a _ b e)))
   have len := length_le_mem (L.map F) (ternaryDigits (j+1)) ndF (by

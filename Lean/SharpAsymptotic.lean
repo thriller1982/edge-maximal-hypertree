@@ -1,9 +1,10 @@
-import UpperMain
+module
+
+public import UpperMain
+
+@[expose] public section
 
 namespace Hypertree
-
-def AttainsMinimum (n:Nat) (H:List Triple) : Prop :=
-  EdgeMaximal n H ∧ ∀ J, EdgeMaximal n J → H.length≤J.length
 
 theorem exists_edge_minimum {n:Nat} {H:List Triple} (E:EdgeMaximal n H) :
     ∃ K, AttainsMinimum n K := by

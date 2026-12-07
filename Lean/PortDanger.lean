@@ -1,4 +1,8 @@
-import PortRoles
+module
+
+public import PortRoles
+
+@[expose] public section
 
 namespace Hypertree.Portal
 set_option maxRecDepth 8192

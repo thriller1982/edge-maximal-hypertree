@@ -1,4 +1,8 @@
-import PortGeom
+module
+
+public import PortGeom
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -127,10 +131,10 @@ theorem entrance_port_unique {G:Geometry} {h k:HInfo} (hh:h∈G.hubs) (hk:k∈G.
     unfold iface at he
     cases hs:(h.p f).s
     · have kt : (k.p g).s=false := hst.symm.trans hs
-      simp only [hs,kt,if_false,Bool.false_eq_true] at he
+      simp only [hs,kt,ite_false,Bool.false_eq_true] at he
       exact G.matchW _ hp.1 _ hq.1 he he'
     · have kt : (k.p g).s=true := hst.symm.trans hs
-      simp only [hs,kt,if_true] at he
+      simp only [hs,kt,ite_true] at he
       exact G.matchZ _ hp.1 _ hq.1 he he'
   exact G.port_unique h hh k hk f g hh'
 

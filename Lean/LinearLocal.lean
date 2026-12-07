@@ -1,4 +1,8 @@
-import LinearBudget
+module
+
+public import LinearBudget
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -37,7 +41,7 @@ theorem local_linear_account {H:List Triple} {n Q:Nat} {z:Triple} {s:Nat→Nat}
   let S:=P.length
   let w:=fun p:Key=>natWeight L g s p.1 p.2
   let A:=psum P w
-  have HS : S≤4*t+2 := pairSupport_bound L (List.nodup_range n) hMax.1.1 hz
+  have HS : S≤4*t+2 := pairSupport_bound L (List.nodup_range (n := n)) hMax.1.1 hz
   have ht : 0<t := List.length_pos_of_mem (mem_comp.mpr (TightReach.refl _ hz))
   have hpoint (p:Key) (hp:p∈P) :
       w p≤Q ∧ 5*w p≤(t-2)*Q ∧ (t≤2→w p=0) ∧
@@ -107,8 +111,8 @@ theorem local_linear_account {H:List Triple} {n Q:Nat} {z:Triple} {s:Nat→Nat}
     have hh:=Weighted.two_capped_product h1 h2
     have bound := codeg_of_component_four_excluded hMax (List.mem_range.mp ha) (List.mem_range.mp hb) hab ⟨c,hc⟩
     have hprod : w (a,b)*w (b,a)=codeg L g a b * f (a,b) := by
-      simp only [w,natWeight,hab,Ne.symm hab,if_false,Prod.fst,Prod.snd]
-      simp only [f,sharpPair,hab,if_false,codeg_symmetric L g b a,Prod.fst,Prod.snd]
+      simp only [w,natWeight,hab,Ne.symm hab,ite_false,Prod.fst,Prod.snd]
+      simp only [f,sharpPair,hab,ite_false,codeg_symmetric L g b a,Prod.fst,Prod.snd]
       simp [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
     rw [hprod] at hh
     exact Nat.le_trans hh (Nat.add_le_add_left (Nat.mul_le_mul_right _ bound) _)
@@ -139,7 +143,7 @@ theorem local_linear_account {H:List Triple} {n Q:Nat} {z:Triple} {s:Nat→Nat}
       have hh := psum_mono (P:=P) (pairVal H L s Q) (fun p=>4*Q+w p) (by
         intro p hp
         unfold pairVal
-        cases h:nonisoBool H p.1 p.2 <;> simp [h,w] <;> omega)
+        cases nonisoBool H p.1 p.2 <;> simp [w,g] <;> omega)
       rw [psum_add,psum_const,Nat.mul_assoc] at hh
       exact hh
     exact Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left Q hv))

@@ -1,4 +1,8 @@
-import LocalAccount
+module
+
+public import LocalAccount
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount

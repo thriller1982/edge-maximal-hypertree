@@ -1,4 +1,8 @@
-import PortGeom
+module
+
+public import PortGeom
+
+@[expose] public section
 
 namespace Hypertree.Portal
 set_option maxRecDepth 8192

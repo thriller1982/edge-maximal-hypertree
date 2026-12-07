@@ -1,5 +1,9 @@
-import DiagonalDegree
-import QuantitativeUpper
+module
+
+public import DiagonalDegree
+public import QuantitativeUpper
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

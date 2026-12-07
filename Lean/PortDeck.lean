@@ -1,4 +1,8 @@
-import CantorPorts
+module
+
+public import CantorPorts
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

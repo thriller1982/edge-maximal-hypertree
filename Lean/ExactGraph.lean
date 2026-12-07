@@ -1,4 +1,8 @@
-import ComponentSize
+module
+
+public import ComponentSize
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
 open Hypertree
@@ -224,7 +228,7 @@ theorem shadowCompl_exact {H:List Triple} {n:Nat} (hMax:SemicycleSaturated n H) 
       (List.mem_range.mp hx) (List.mem_range.mp hy)
       ⟨⟨h1,h3,h5⟩,h2,h4,h6⟩ ⟨⟨h1,h7,h9⟩,h2,h8,h10⟩
   have h := exact_degree_bound (List.range n) (shadowCompl H)
-    (List.nodup_range n) (shadowCompl_symm H) h1 h2 (by simpa using hn)
+    (List.nodup_range (n := n)) (shadowCompl_symm H) h1 h2 (by simpa using hn)
   simpa using h
 
 theorem nonisolated_ordered_sharp {H:List Triple} {n:Nat}
@@ -234,7 +238,7 @@ theorem nonisolated_ordered_sharp {H:List Triple} {n:Nat}
   let g:=degree L (shadowCompl H)
   let f:=degree L (nonisoBool H)
   have hh : tally L (fun x=>g x+f x+1)=tally L (fun _=>n) :=
-    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range n) x hx)
+    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range (n := n)) x hx)
   rw [tally_add,tally_add,tally_const,tally_const] at hh
   simp only [L,List.length_range,Nat.mul_one] at hh
   change tally L g+tally L f+n=n*n at hh

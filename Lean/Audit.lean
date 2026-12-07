@@ -1,9 +1,13 @@
-import LinearMain
-import ModelAudit
-import Main
-import Wedge
-import WeightedBudget
-import Budget
+module
+
+public import LinearMain
+public import ModelAudit
+public import Main
+public import Wedge
+public import WeightedBudget
+public import Budget
+
+@[expose] public section
 
 #print axioms Hypertree.canon_gives_sorted
 #print axioms Hypertree.reverse_semicycle

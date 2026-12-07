@@ -1,5 +1,9 @@
-import PairSets
-import WeightedBudget
+module
+
+public import PairSets
+public import WeightedBudget
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -17,7 +21,7 @@ theorem psum_mono {P:List Key} (f g:Key→Nat) (h:∀ p∈P, f p≤g p) :
   induction P with
   | nil => exact Nat.le_refl _
   | cons p l ih =>
-    have h1:=h p (List.mem_cons_self ..)
+    have h1:=h p (List.mem_cons_self)
     have h2:=ih (fun x hx=>h x (List.mem_cons_of_mem _ hx))
     change f p+psum l f≤g p+psum l g
     omega
@@ -115,7 +119,7 @@ theorem local_account {H:List Triple} {n d Q:Nat} {z:Triple} {s:Nat→Nat}
   let S:=P.length
   let w:=fun p:Key=>natWeight L g s p.1 p.2
   let A:=psum P w
-  have HS : S≤4*t+2 := pairSupport_bound L (List.nodup_range n) hMax.1.1 hz
+  have HS : S≤4*t+2 := pairSupport_bound L (List.nodup_range (n := n)) hMax.1.1 hz
   have ht : 0<t := List.length_pos_of_mem (mem_comp.mpr (TightReach.refl _ hz))
   have hpoint (p:Key) (hp:p∈P) :
       w p≤Q ∧ d*w p≤(t+2)*Q ∧ (t≤2→w p=0) ∧
@@ -191,7 +195,7 @@ theorem local_account {H:List Triple} {n d Q:Nat} {z:Triple} {s:Nat→Nat}
       have hl := psum_mono (P:=P) (pairVal H L s Q) (fun p=>4*Q+w p) (by
         intro p hp
         unfold pairVal
-        cases h:nonisoBool H p.1 p.2 <;> simp [h,w] <;> omega)
+        cases nonisoBool H p.1 p.2 <;> simp [w,g] <;> omega)
       rw [psum_add,psum_const,Nat.mul_assoc] at hl
       exact hl
     have hmul := Nat.mul_le_mul_left d hval

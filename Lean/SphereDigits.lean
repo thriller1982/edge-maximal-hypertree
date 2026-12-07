@@ -1,4 +1,8 @@
-import GenDigits
+module
+
+public import GenDigits
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 
@@ -49,7 +53,7 @@ theorem box_nodup (h t:Nat) : (box h t).Nodup := by
         obtain ⟨u,_,rfl⟩:=List.mem_map.mp hx
         obtain ⟨v,_,rfl⟩:=List.mem_map.mp H
         exact hd ((List.cons.inj eq).1.symm ▸ hb)
-    exact H _ (List.nodup_range h)
+    exact H _ (List.nodup_range (n := h))
 
 def embed (B:Nat) : List Nat→Nat
   | []=>0

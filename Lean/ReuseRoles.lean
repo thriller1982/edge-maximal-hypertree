@@ -1,4 +1,8 @@
-import ReuseRolesData
+module
+
+public import ReuseRolesData
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

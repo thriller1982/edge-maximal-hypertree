@@ -1,5 +1,9 @@
-import LinearLocal
-import ExactGraph
+module
+
+public import LinearLocal
+public import ExactGraph
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -183,7 +187,7 @@ theorem saturated_shadow_tradeoff {H:List Triple} {n:Nat} (h:SemicycleSaturated 
     intro a ha hh
     have hp : 0<D a := Nat.lt_of_lt_of_le (by decide : 0<5) (of_decide_eq_true hh)
     unfold r s
-    simp only [hh,if_true,dif_pos (And.intro ha hp)]
+    simp only [hh,ite_true,dite_eq_left (And.intro ha hp)]
     exact Classical.choose_spec (hW a ha hp)
   have hL : ∀ a∈L, high L g 5 a=false→r a=0 := by
     intro a _ hh
@@ -196,7 +200,7 @@ theorem saturated_shadow_tradeoff {H:List Triple} {n:Nat} (h:SemicycleSaturated 
   let Γ:=tally L (fun a=>tally L (slack L g r 5 Q a))
   have hG : G+T+n=n*n := full_total_partition H n
   have hplus : 2*(Q*G)+Γ≤2*W+2*(Q*n)+4*(Q*(n*4)) := by
-    have hp := wedges_graph_lower_plus L g r 5 Q (fullCompl_symm H) (List.nodup_range n) (by decide) hH hL
+    have hp := wedges_graph_lower_plus L g r 5 Q (fullCompl_symm H) (List.nodup_range (n := n)) (by decide) hH hL
     simpa only [L,List.length_range] using hp
   have hF0 : 5*F≤5*(K*n)+Q*Γ := by
     have hF' := sharp_energy_bound L g r 5 Q (fullCompl_symm H) (by decide) hH hL

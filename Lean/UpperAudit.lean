@@ -1,7 +1,11 @@
-import SphereUpper
-import DiagonalUpper
-import EdgeStability
-import Completion
+module
+
+public import SphereUpper
+public import DiagonalUpper
+public import EdgeStability
+public import Completion
+
+@[expose] public section
 
 #print axioms Hypertree.trail_vertices_nodup
 #print axioms Hypertree.exists_free_pair

@@ -1,4 +1,4 @@
-# Requires PowerShell 7 and Lean 4.14.0. Always uses a fresh output directory.
+# Requires PowerShell 7 and Lean 4.35.0-rc2. Always uses a fresh output directory.
 [CmdletBinding()]
 param(
     [switch]$Clean,
@@ -8,12 +8,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'PowerShell 7+ is required.' }
 $root = [System.IO.Path]::GetFullPath($PSScriptRoot)
-$activate = Join-Path (Split-Path -Parent $root) 'Enter-Lean.ps1'
-$originalPath = $env:PATH
 $work = [System.IO.Path]::GetFullPath((Join-Path $root ('.verify-win-' + [Guid]::NewGuid().ToString('N'))))
 $ownsWork = $false
 try {
-    if (Test-Path -LiteralPath $activate -PathType Leaf) { . $activate }
     $lean = (Get-Command lean -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     if ((Split-Path -Parent $work) -ne $root -or (Test-Path -LiteralPath $work)) {
         throw 'Unexpected temporary directory; refusing to build.'
@@ -37,7 +34,6 @@ try {
     & $python -B -X utf8 (Join-Path $root 'tests/windows_verify.py') $lean $out
     if ($LASTEXITCODE -ne 0) { throw "Verification failed (exit $LASTEXITCODE)." }
 } finally {
-    $env:PATH = $originalPath
     if ($ownsWork -and (Test-Path -LiteralPath $work)) {
         $resolved = (Resolve-Path -LiteralPath $work).ProviderPath
         if ((Split-Path -Parent $resolved) -ne $root -or

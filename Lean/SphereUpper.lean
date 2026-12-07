@@ -1,5 +1,9 @@
-import SphereDigits
-import GenUpper
+module
+
+public import SphereDigits
+public import GenUpper
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

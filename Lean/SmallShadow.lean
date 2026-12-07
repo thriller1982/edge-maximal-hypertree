@@ -1,4 +1,8 @@
-import BadDegree
+module
+
+public import BadDegree
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -40,7 +44,7 @@ theorem poor_small_len {H:List Triple} {n:Nat} {p:Nat→Bool}
   intro L G
   let B:=L.filter (poorDegree L G)
   let P:=(SmallSupport H H n).filter fun (a,_)=>poorDegree L G a
-  have nd:P.Nodup := (((nodup_pairDomain L (List.nodup_range n)).filter _).filter _).filter _
+  have nd:P.Nodup := (((nodup_pairDomain L (List.nodup_range (n := n))).filter _).filter _).filter _
   have sub : ∀ q∈P,q∈B.flatMap (fun a=>L.map (fun b=>(a,b))) := by
     rintro ⟨a,b⟩ h
     obtain ⟨h0,h1⟩:=List.mem_filter.mp h
@@ -67,7 +71,7 @@ theorem good_small_len {H:List Triple} {n:Nat} {p:Nat→Bool}
     intro a A H
     have p:0<Deg a := Nat.lt_of_lt_of_le (by decide : 0<5) (of_decide_eq_true H)
     unfold r s
-    simp only [H,if_true,dif_pos (And.intro A p)]
+    simp only [H,ite_true,dite_eq_left (And.intro A p)]
     exact Classical.choose_spec (hW a A p)
   have LQ : ∀ a∈L, high L G 5 a=false→r a=0 := by
     intro a _ H
@@ -84,7 +88,7 @@ theorem good_small_len {H:List Triple} {n:Nat} {p:Nat→Bool}
     unfold natWeight
     by_cases E:a=b
     · simp [E]
-    · rw [if_neg E]
+    · rw [ite_eq_right E]
       cases A:high L G 5 a
       · simp [LQ a ha A]
       · have V := Nat.mul_le_mul_left (r a) (codeg_le_degree L G a b)
@@ -106,7 +110,7 @@ theorem good_small_len {H:List Triple} {n:Nat} {p:Nat→Bool}
     have M : 2*codeg L G a b≤Deg a := by omega
     change 2*natWeight L G r a b≤Q
     unfold natWeight
-    simp only [if_neg neq]
+    simp only [ite_eq_right neq]
     cases A:high L G 5 a
     · simp [LQ a ha A]
     · have T:=Nat.mul_le_mul_left (r a) M
@@ -126,11 +130,11 @@ theorem good_small_len {H:List Triple} {n:Nat} {p:Nat→Bool}
   rw [psum_add,psum_select,psum_const,psum_mul,psum_const] at Count
   change Q*(P.filter F).length+2*W≤(2*Q)*P.length at Count
   have WP : W=tally L (fun a=>tally L (natWeight L G r a)) := weighted_support_sum h
-  have low := wedges_graph_lower L G r 5 Q (fullCompl_symm H) (List.nodup_range n)
+  have low := wedges_graph_lower L G r 5 Q (fullCompl_symm H) (List.nodup_range (n := n))
     (by decide) HQ LQ
   rw [←WP] at low
   change Q*orderedInside L G≤W+Q*L.length+2*(Q*(L.length*5)) at low
-  have LN:L.length=n := List.length_range n
+  have LN:L.length=n := List.length_range
   rw [LN] at low
   have Norm : 2*(Q*(n*5))=10*(Q*n) := by
     calc

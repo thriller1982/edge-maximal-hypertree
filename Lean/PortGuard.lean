@@ -1,5 +1,9 @@
-import PortInverse
-import PortShapeTable
+module
+
+public import PortInverse
+public import PortShapeTable
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -71,7 +75,7 @@ theorem encoding_step {G:Geometry} {a b c d i j:Nat}
         · exact Or.inr hca
         exact False.elim (ne (ee.trans ((backbone_two_unique hz hw hz' hw' (ee ▸ hbe)
           (ff ▸ hbf) (ee ▸ hce) (ff ▸ hcf) hneq hba hca).trans ff.symm)))
-      simp only [h,if_true,coreOverlap,hbi,hci]
+      simp only [h,ite_true,coreOverlap,hbi,hci]
       obtain he|he:=hap
       · simp [he,G.apex_tag]
       · simp [he,G.apex_tag]
@@ -108,7 +112,7 @@ theorem encoding_step {G:Geometry} {a b c d i j:Nat}
   have fanL : (if families[i]! == fan && (families[j]! == fan || families[j]! == hub)
     then centerLast i else true)=true := by
     by_cases h: families[i]! == fan && (families[j]! == fan || families[j]! == hub)
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       cases hs:centerLast i
       · exfalso
         have hm:=last_noncenter_leaf hki he hs
@@ -128,7 +132,7 @@ theorem encoding_step {G:Geometry} {a b c d i j:Nat}
   have fanR : (if families[j]! == fan && (families[i]! == fan || families[i]! == hub)
     then centerFirst j else true)=true := by
     by_cases h: families[j]! == fan && (families[i]! == fan || families[i]! == hub)
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       cases hs:centerFirst j
       · exfalso
         have hm:=first_noncenter_leaf hlj hf hs
@@ -146,6 +150,7 @@ theorem encoding_step {G:Geometry} {a b c d i j:Nat}
         (Bool.eq_false_iff).2 h
       simp [h']
   apply table_complete hi hj
+  change shapeAllowed i j = true
   simp only [shapeAllowed,hbi,hbj,hci,hcj,beq_self_eq_true,backg,plugG,armG,hubG,fanL,fanR,Bool.and_self]
 
 end Hypertree.Portal

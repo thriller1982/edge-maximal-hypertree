@@ -1,4 +1,8 @@
-import MixedLocal
+module
+
+public import MixedLocal
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -146,7 +150,7 @@ theorem component_mixed_charge {H:List Triple} {n:Nat} {z:Triple} (W:WellFormed 
   apply List.eq_nil_iff_forall_not_mem.mpr
   rintro ⟨a,b⟩ h
   obtain ⟨_,_,c,hc⟩:=mem_pairSupport.mp h
-  exact List.not_mem_nil _ hc.2
+  exact List.not_mem_nil hc.2
 
 theorem global_mixed_charge {H:List Triple} {n:Nat} (W:WellFormed n H)
     (F:CycleFree H) (p:Nat→Bool) :
@@ -208,8 +212,8 @@ theorem global_mixed_charge {H:List Triple} {n:Nat} (W:WellFormed n H)
       have L0:0<C.length := List.length_pos_of_mem (mem_comp.mpr (.refl _ hz))
       have BV:V.length≤k := by omega
       have M:=filtered_triple_partition ND ndC ndV Cover EdgeDis (mixedFlag p)
-      have S:=same_filter_partition (List.nodup_range n) Cover ShadowDis (fun q=>p q.1==p q.2)
-      have R:=same_filter_partition (List.nodup_range n) Cover ShadowDis (fun q=>smallFlag H n q.1 q.2)
+      have S:=same_filter_partition (List.nodup_range (n := n)) Cover ShadowDis (fun q=>p q.1==p q.2)
+      have R:=same_filter_partition (List.nodup_range (n := n)) Cover ShadowDis (fun q=>smallFlag H n q.1 q.2)
       have A:=component_mixed_charge W F hz p
       have B:=ih V BV ndV (fun e he=>sub _ ((vMem _).mp he).1) VC
       change V0 C at A

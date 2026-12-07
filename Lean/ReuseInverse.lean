@@ -1,5 +1,9 @@
-import ReuseEncode
-import ReuseCollision
+module
+
+public import ReuseEncode
+public import ReuseCollision
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

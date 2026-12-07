@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: The minimum size of edge-maximal 3-uniform hypertrees
+  description: >-
+    The minimum number of edges in an edge-maximal 3-uniform hypertree in the
+    sense of Katona and Szabó is n²/8 + o(n²), refuting their proposed
+    n²/4 − O(n) lower bound. Semicycle saturation alone implies
+    40m + 15n ≥ 5n². A construction for every n > 2601 attains the leading term
+    with error O(n^(3/2)). A stability theorem controls the imbalance of a
+    vertex partition, its shadow complement, and the number of crossing
+    hyperedges.
+  authors:
+    - name: thriller1982
+      github: thriller1982
+      orcid: "0009-0005-9968-512X"
+  license: MIT
+  responsible_maintainers: [thriller1982]
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C65", "05C35"]
+sources:
+  - title: The minimum size of edge-maximal 3-uniform hypertrees
+    authors: [thriller1982]
+    id: "10.5281/zenodo.24912949"
+    location: "https://doi.org/10.5281/zenodo.24912949"
+    type: paper
+    relationship: formalizes
+    note: The archived manuscript accompanied the original Lean development.
+  - title: Bounds on the number of edges in hypertrees
+    id: "10.1016/j.disc.2016.01.004"
+    type: paper
+    relationship: background
+    note: Definitions 4 and 7 give the model. Conjecture 10 states the proposed lower bound.
+  - title: Bounds on the number of edges of edge-minimal, edge-maximal and l-hypertrees
+    id: "10.7151/dmgt.1855"
+    type: paper
+    relationship: background
+    note: Conjecture 21 is the same claim. Theorems 20 and 22 give earlier bounds.
+  - title: Corrigendum to Bounds on the number of edges of edge-minimal, edge-maximal and l-hypertrees
+    id: "10.7151/dmgt.2253"
+    type: paper
+    relationship: background
+    note: The correction concerns the proof of a separate result on 2-hypertrees.
+related_formalizations:
+  - id: "https://github.com/thriller1982/edge-maximal-hypertree/tree/43d4df8d8374996b1890e754f79d855943a8c9cf"
+    relationship: builds-on
+    note: The Lean 4.14.0 release of the same proof development.
+status:
+  scope: >-
+    The proved statements concern 3-uniform hypertrees in the cited sense.
+    The finite lower bound and finite stability hold for semicycle-saturated
+    3-uniform hypergraphs even without chain connectivity. The asymptotic
+    theorem concerns actually attained minima and the refutation uses the
+    finite inequality of the published conjecture for every linear error
+    constant. The upper error is expressed using the squared positive excess.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean port, Challenge extraction, metadata preparation, and verification.
+  notes: >-
+    This entry identifies the model used for the Palomar port. The archived
+    release does not provide a model-level automation record for the original
+    mathematical development.
+fidelity:
+  divergences: >-
+    The port preserves the original Lean model and headline theorem types.
+    It represents the asymptotic statement with natural-number inequalities
+    and reciprocal tolerances. The finite stability statement measures the
+    distance in the complement of the full pair shadow.
+review:
+  status: self-assessed
+  notes: >-
+    The release records internal definition alignment, verification and
+    adversarial checks. The accompanying manuscript is identified as unrefereed.
+alignment:
+  namespace: Hypertree
+  statements:
+    - source: Attained minimum and sharp asymptotic in the manuscript
+      lean: Hypertree.sharp_asymptotic
+      module: Solution
+      status: proved
+    - source: Refutation of the 2016 journal Conjecture 10
+      lean: Hypertree.conjecture10_false
+      module: Solution
+      status: proved
+    - source: Finite semicycle-saturated lower bound
+      lean: Hypertree.saturated_lower_15
+      module: Solution
+      status: proved
+    - source: Finite stability
+      lean: Hypertree.saturated_edge_stability
+      module: Solution
+      status: proved
+    - source: Integer square certificate for the quantitative upper bound
+      lean: Hypertree.Portal.Reuse.diagonal_power_upper
+      module: Solution
+      status: proved

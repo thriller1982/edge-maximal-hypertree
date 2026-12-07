@@ -1,4 +1,8 @@
-import QuantitativeUpper
+module
+
+public import QuantitativeUpper
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

@@ -1,4 +1,8 @@
-import DiagonalSkeleton
+module
+
+public import DiagonalSkeleton
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 
@@ -175,7 +179,7 @@ theorem denseDegree {X:DiagWidth} {r e:Nat} (B:r≤(width X)*(width X)) :
   have bound : ∀ a∈L,F a<99*(width X) := by
     intro a ha
     unfold F
-    rw [dif_pos ha]
+    rw [dite_eq_left ha]
     let w := W a ha
     have hp:=((denseDeck X r e B).hub_port w.h w.h_mem w.f).1
     obtain ⟨p,hp,E⟩:=(denseDeck_port_mem B).mp hp
@@ -191,14 +195,14 @@ theorem denseDegree {X:DiagWidth} {r e:Nat} (B:r≤(width X)*(width X)) :
   have injection : ∀ a∈L,∀ b∈L,F a=F b→a=b := by
     intro a ha b hb eq
     unfold F at eq
-    rw [dif_pos ha,dif_pos hb] at eq
+    rw [dite_eq_left ha,dite_eq_left hb] at eq
     apply degreeCode_inj (W a ha) (W b hb) _ eq
     intro p hp q hq f en
     obtain ⟨u,hu,rfl⟩:=(denseDeck_port_mem B).mp hp
     obtain ⟨v,hv,rfl⟩:=(denseDeck_port_mem B).mp hq
     cases f <;> simp only [otherCoord,mapPort] at en ⊢ <;>
       unfold S O P at en <;> rw [sparse_dense,sparse_dense] at en <;> rw [en]
-  have nd : L.Nodup := (List.nodup_range _).filter _
+  have nd : L.Nodup := (List.nodup_range (n := _)).filter _
   have ndF : (L.map F).Nodup := List.pairwise_map.mpr
     (nd.imp_of_mem (fun a b hne e=>hne (injection _ a _ b e)))
   have len := length_le_mem (L.map F) (List.range (99*(width X))) ndF (by

@@ -1,4 +1,8 @@
-import GenPortDegree
+module
+
+public import GenPortDegree
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

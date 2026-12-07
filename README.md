@@ -9,7 +9,7 @@
 ## 作者、许可与文献版本 / Author, licenses and version mapping
 
 署名 / Author: **thriller1982**。项目代码 MIT；原创论文、文档及成品 PDF 使用
-CC BY 4.0。全文和文件范围见 LICENSE；第三方工具保留各自许可。
+CC BY 4.0。代码全文见 LICENSE，文件范围见 licenses/SCOPE.md；第三方工具保留各自许可。
 
 - [Discrete Mathematics (2016) 正式版](https://doi.org/10.1016/j.disc.2016.01.004)：Conjecture 10。
 - [Szabó, DMGT (2016) 正式版](https://doi.org/10.7151/dmgt.1855)：同一命题为 Conjecture 21；
@@ -38,7 +38,7 @@ thriller1982 (2026). *The minimum size of edge-maximal 3-uniform hypertrees*, v1
 
 ## 从零核验 / Replay
 
-需要 Lean **4.14.0** 和 Python 3（仅标准库），无需 Mathlib 或外部证明器。
+本分支的 lean-toolchain 固定为 Lean **4.35.0-rc2**。复现需要该版本 和 Python 3（仅标准库），无需 Mathlib 或外部证明器。
 
 Linux：
 
@@ -50,13 +50,14 @@ Linux：
 
 Windows：在 PowerShell 7 从项目根目录运行：
 
-    . ..\Enter-Lean.ps1
     .\verify.ps1 -Clean
 
-脚本也会在找到父目录入口时自动载入它；不会修改入口文件或全局 PATH。
 默认使用项目随附的离线 Windows x64 Python 运行时，只在独立临时目录解包，
 退出时清理。亦可用 -PythonExe 指向现有 Python 3.11+ 可执行文件。
-BUILD-RESULTS.md 记录验收；logs/ 含原始输出。
+BUILD-RESULTS.md 和 logs/ 记录 v1.0.0 发布版的原始验收。
+
+Palomar 通过 comparator.json 比对 Challenge.lean 中的五条主声明和
+Solution.lean 导出的完整证明。Challenge 开头的定义与 Lean/StatementModel.lean 一致。
 
 排版复现：安装 Tectonic（本次使用 0.17.0）、Noto Serif/Sans CJK SC 字体与
 Poppler，运行 ./build-papers.sh。PDF 和逐页 PNG 输出到 .paper-build。

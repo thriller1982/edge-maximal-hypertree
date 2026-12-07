@@ -1,4 +1,8 @@
-import ModelAudit
+module
+
+public import ModelAudit
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -62,7 +66,7 @@ theorem outerStar_nodup (n:Nat) : (outerStar n).Nodup := by
       obtain ⟨z,hz,he⟩ := List.mem_map.mp hm
       have hza : z=a := congrArg Prod.fst he
       exact hh (hza ▸ hz)
-  exact h _ (List.nodup_range n)
+  exact h _ (List.nodup_range (n := n))
 
 theorem wellFormed_star_append {H:List Triple} {n:Nat} (h:WellFormed n H) :
     WellFormed (n+2) (H++outerStar n) := by
@@ -263,7 +267,7 @@ theorem saturated_add_star {H:List Triple} {n:Nat}
     have hv := validWindows_mono hcyc.2.1 (K:=K) (by
       intro e he
       obtain rfl|he:=List.mem_cons.mp he
-      · exact List.mem_cons_self ..
+      · exact List.mem_cons_self
       · exact List.mem_cons_of_mem _ (List.mem_append.mpr (Or.inl he)))
     exact ⟨x,s,hcyc.1,hv,hcyc.2.2⟩
   · by_cases hbo:b<n
@@ -272,9 +276,9 @@ theorem saturated_add_star {H:List Triple} {n:Nat}
         fun e he=>List.mem_cons_of_mem _ (List.mem_append.mpr (Or.inr he))
       obtain he|he:=hh <;> subst c
       · exact ⟨a,[n+1,n,b],outerStar_closes hab hbo (Or.inl ⟨rfl,rfl⟩) hsK
-        (List.mem_cons_self ..)⟩
+        (List.mem_cons_self)⟩
       · exact ⟨a,[n,n+1,b],outerStar_closes hab hbo (Or.inr ⟨rfl,rfl⟩) hsK
-        (List.mem_cons_self ..)⟩
+        (List.mem_cons_self)⟩
     · have hb':b=n := by omega
       have hc':c=n+1 := by omega
       have ha:a<n:=by omega

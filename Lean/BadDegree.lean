@@ -1,4 +1,8 @@
-import MixedGlobal
+module
+
+public import MixedGlobal
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -124,7 +128,7 @@ theorem weights_unweighted_deficit {n:Nat} {H:List Triple} {p:Nat→Bool}
   change G+T+n=n*n at P
   have E := parts_imbalance_identity (partA L p).length (partB L p).length
   have F : n=(partA L p).length+(partB L p).length := by
-    simpa only [L,List.length_range] using length_partition L p
+    simpa only [L,List.length_range,partA,partB] using length_partition L p
   rw [←F] at E
   change n*n=4*((partA L p).length*(partB L p).length)+imbalance L p*imbalance L p at E
   have B:=bicolor_lower (L:=L) (p:=p) (fullCompl_symm H)

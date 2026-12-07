@@ -1,4 +1,8 @@
-import FreePair
+module
+
+public import FreePair
+
+@[expose] public section
 
 namespace Hypertree
 

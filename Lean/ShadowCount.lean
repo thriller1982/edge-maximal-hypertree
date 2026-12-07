@@ -1,5 +1,9 @@
-import GraphCount
-import Nonisolated
+module
+
+public import GraphCount
+public import Nonisolated
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -32,7 +36,7 @@ theorem compl_iff (H : List Triple) (a b : Nat) :
 
 theorem shadowCompl_bound {H : List Triple} {n : Nat} (hMax : SemicycleSaturated n H) :
     2*tally (List.range n) (degree (List.range n) (shadowCompl H)) ≤ n*n+2*n := by
-  have hh := tally_degree_bound (List.range n) (shadowCompl H) (List.nodup_range n) (by
+  have hh := tally_degree_bound (List.range n) (shadowCompl H) (List.nodup_range (n := n)) (by
     intro u hu v hv huv x hx y hy hux hvx huy hvy
     have ⟨h1,h2⟩ := (compl_iff H u v).1 huv
     have ⟨h3,h4⟩ := (compl_iff H u x).1 hux
@@ -57,7 +61,7 @@ theorem filter_eq_singleton (L : List Nat) (a : Nat) (nd : L.Nodup) (ha : a∈L)
         apply hn
         have he : a=w := beq_iff_eq.mp hb
         exact he ▸ hw
-      rw [List.filter_cons]; simp only [beq_self_eq_true, if_true,hf]
+      rw [List.filter_cons]; simp only [beq_self_eq_true, ite_true,hf]
     · have hne : a≠v := by
         intro hh
         exact hn (hh ▸ ht)
@@ -118,7 +122,7 @@ theorem nonisolated_ordered_bound {H : List Triple} {n : Nat} (h : SemicycleSatu
   let g:=degree L (shadowCompl H)
   let f:=degree L (nonisoBool H)
   have hh : tally L (fun x => g x+f x+1)=tally L (fun _=>n) :=
-    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range n) x hx)
+    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range (n := n)) x hx)
   rw [tally_add,tally_add,tally_const,tally_const] at hh
   simp only [L,List.length_range,Nat.mul_one] at hh
   change tally L g+tally L f+n=n*n at hh

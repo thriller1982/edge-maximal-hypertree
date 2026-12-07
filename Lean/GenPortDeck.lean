@@ -1,4 +1,8 @@
-import GenDigits
+module
+
+public import GenDigits
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

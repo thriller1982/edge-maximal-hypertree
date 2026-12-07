@@ -1,5 +1,9 @@
-import ReuseGuard
-import ReuseDanger
+module
+
+public import ReuseGuard
+public import ReuseDanger
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 
@@ -113,7 +117,7 @@ theorem chosenCode_valid {G:Geometry} {H:List Triple} (R:Realizes G H)
   classical
   have hx : ∃ i, Encoding G a b c i := encoding_exists h.1 (R _ h.2)
   unfold chosenCode
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact Classical.choose_spec hx
 
 theorem aligned_construction {G:Geometry} {H:List Triple} (R:Realizes G H) :

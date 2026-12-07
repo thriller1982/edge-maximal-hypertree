@@ -1,4 +1,9 @@
-import Model
+module
+
+public import Model
+
+@[expose] public section
+
 namespace Hypertree
 
 theorem canon_rev (a b c : Nat) : canonical a b c = canonical c b a :=
@@ -26,7 +31,7 @@ theorem valid_push (H : List Triple) (s : List Nat) (a b c : Nat) :
   | nil => simp [validWindows]
   | cons x xs ih =>
     cases xs with
-    | nil => simp [validWindows, and_assoc]
+    | nil => simp [validWindows]
     | cons y ys =>
       cases ys with
       | nil => simp [validWindows, and_assoc]

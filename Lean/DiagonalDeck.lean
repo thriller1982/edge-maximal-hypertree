@@ -1,5 +1,9 @@
-import ReuseRelabel
-import PortHubs
+module
+
+public import ReuseRelabel
+public import PortHubs
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

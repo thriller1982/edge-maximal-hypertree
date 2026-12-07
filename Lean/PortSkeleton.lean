@@ -1,4 +1,8 @@
-import DenseDeck
+module
+
+public import DenseDeck
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -22,7 +26,7 @@ theorem flatmap_const_length {α β:Type} (l:List α) (F:α→List β) (k:Nat)
   induction l with
   | nil => simp
   | cons a L ih =>
-    have ha:=h a (List.mem_cons_self ..)
+    have ha:=h a (List.mem_cons_self)
     have hs:=ih (fun b hb=>h b (List.mem_cons_of_mem _ hb))
     rw [List.flatMap_cons,List.length_append,List.length_cons,ha,hs,Nat.succ_mul,Nat.add_comm]
 
@@ -73,22 +77,22 @@ theorem template_in_candidates {j r e k:Nat} (B:r≤deckWidth j*deckSize j) {t:T
       exact Or.inl (Or.inl (Or.inl (List.mem_flatMap.mpr ⟨s0,by cases s0 <;> decide,
         List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,List.mem_map.mpr
           ⟨l,List.mem_range.mpr hl,rfl⟩⟩⟩)))
-    · exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨p,hp,List.mem_cons_self ..⟩)))
+    · exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨p,hp,List.mem_cons_self⟩)))
   | port p hp =>
     obtain ⟨u,hu,rfl⟩:=(denseDeck_port_mem B).mp hp
     exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨u,hu,
-      List.mem_cons_of_mem _ (List.mem_cons_self ..)⟩)))
+      List.mem_cons_of_mem _ (List.mem_cons_self)⟩)))
   | entrance h f hh =>
     apply Or.inl
     apply Or.inr
     apply List.mem_flatMap.mpr
     refine ⟨h,hh,?_⟩
     cases f
-    · exact List.mem_cons_self ..
-    · exact List.mem_cons_of_mem _ (List.mem_cons_self ..)
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_self)
   | center h hh =>
     exact Or.inl (Or.inr (List.mem_flatMap.mpr ⟨h,hh,
-      List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))⟩))
+      List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))⟩))
   | leaf h k f hh hk same LT =>
     obtain ⟨s,i,hi,rfl⟩:=(denseDeck_hub_mem B).mp hh
     obtain ⟨t,jj,hj,rfl⟩:=(denseDeck_hub_mem B).mp hk

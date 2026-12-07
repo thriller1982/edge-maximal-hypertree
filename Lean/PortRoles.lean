@@ -1,4 +1,8 @@
-import PortRolesData
+module
+
+public import PortRolesData
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

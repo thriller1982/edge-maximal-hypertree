@@ -1,5 +1,9 @@
-import PortEncode
-import PortCollision
+module
+
+public import PortEncode
+public import PortCollision
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

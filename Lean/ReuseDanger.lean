@@ -1,4 +1,8 @@
-import ReuseRoles
+module
+
+public import ReuseRoles
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 set_option maxRecDepth 8192

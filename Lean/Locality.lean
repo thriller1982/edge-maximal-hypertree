@@ -1,4 +1,8 @@
-import Model
+module
+
+public import Model
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -23,7 +27,7 @@ theorem component_of_tail {H : List Triple} {z : Triple} {a b c : Nat}
       have h : Has H a b c ∧ validWindows H (b :: c :: d :: t) := hv
       have hbc : Has H b c d := h.2.1
       have h' := ih (TightReach.step hr h.1 hbc) h.2
-      simpa only [List.getLast_cons] using h'
+      simpa only [List.getLast_cons_cons] using h'
 
 theorem endpoint_locality {H : List Triple} {x a b c : Nat} (rest : List Nat)
     (h : validWindows H (a :: b :: c :: rest))

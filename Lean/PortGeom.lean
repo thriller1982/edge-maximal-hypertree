@@ -1,4 +1,8 @@
-import PortTransfer
+module
+
+public import PortTransfer
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

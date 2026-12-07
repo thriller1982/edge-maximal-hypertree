@@ -1,4 +1,8 @@
-import Main
+module
+
+public import Main
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
 
@@ -46,7 +50,7 @@ theorem sum_square_common (L:List Nat) (g:Nat→Nat→Bool) (s:Nat→Nat)
     rw [symm a x]
     cases ha:g x a
     · simp [ha,tally_const]
-    · simp only [ha,Bool.true_and,if_true]
+    · simp only [ha,Bool.true_and,ite_true]
       have h := tally_ext L
         (fun b=>if g b x then s a*s b else 0)
         (fun b=>if g x b then s a*s b else 0) (fun b _=>by change (if g b x then s a*s b else 0)=(if g x b then s a*s b else 0); rw [symm b x])
@@ -110,7 +114,7 @@ theorem degree_square_budget (L:List Nat) (g:Nat→Nat→Bool) (s:Nat→Nat) (d 
           have hd1 : ¬d≤D a := of_decide_eq_false h1
           have hd2 : d≤D b := of_decide_eq_true h2
           omega
-        simp only [R,B,Γ,slack,gHigh,hg,hgb,h1,h2,hz a ha h1,if_true,if_false,
+        simp only [R,B,Γ,slack,gHigh,hg,hgb,h1,h2,hz a ha h1,ite_true,ite_false,
           Bool.true_and,Bool.false_and,Bool.false_eq_true,Nat.mul_zero,Nat.add_zero,Nat.zero_add]
         rw [Nat.mul_assoc d Q]
         apply Nat.mul_le_mul_left
@@ -121,7 +125,7 @@ theorem degree_square_budget (L:List Nat) (g:Nat→Nat→Bool) (s:Nat→Nat) (d 
           have hd1 : d≤D a := of_decide_eq_true h1
           have hd2 : ¬d≤D b := of_decide_eq_false h2
           omega
-        simp only [R,B,Γ,slack,gHigh,hg,hgb,h1,h2,hz b hb h2,if_true,if_false,
+        simp only [R,B,Γ,slack,gHigh,hg,hgb,h1,h2,hz b hb h2,ite_true,ite_false,
           Bool.true_and,Bool.and_false,Bool.false_eq_true,Nat.mul_zero,Nat.add_zero,Nat.zero_add]
         rw [Nat.mul_assoc d Q]
         apply Nat.mul_le_mul_left
@@ -137,7 +141,7 @@ theorem degree_square_budget (L:List Nat) (g:Nat→Nat→Bool) (s:Nat→Nat) (d 
         apply Nat.add_le_add_left
         rw [←Nat.mul_assoc d, ←Nat.mul_assoc 2 Q]
         apply Nat.mul_le_mul_right
-        simp only [B,hg,hgb,if_true,Nat.mul_add, Nat.mul_assoc] 
+        simp only [B,hg,hgb,ite_true,Nat.mul_add, Nat.mul_assoc]
         have h1' := hp a ha
         have h2' := hp b hb
         omega
@@ -279,7 +283,7 @@ theorem wedges_graph_lower_plus (L : List Nat) (g : Nat→Nat→Bool) (s : Nat�
       have hba : g b a=true := (symm a b).symm.trans hab
       have hd1 : 0<D a := Nat.lt_of_lt_of_le hd (of_decide_eq_true h1)
       have hd2 : 0<D b := Nat.lt_of_lt_of_le hd (of_decide_eq_true h2)
-      simp only [h,if_true,F,hab,hba,slack]
+      simp only [h,ite_true,F,hab,hba,slack]
       have hp := reciprocal_Nat hd1 hd2 (hs a ha h1) (hs b hb h2)
       change 2*Q+(s a*D b+s b*D a-2*Q)≤s a*D b+s b*D a
       omega

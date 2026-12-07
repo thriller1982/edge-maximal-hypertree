@@ -1,4 +1,8 @@
-import Main
+module
+
+public import Main
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -75,7 +79,7 @@ theorem semicycle_bounds_automatic {H:List Triple} {n x:Nat} {s:List Nat}
     (wf:WellFormed n H) (h:Semicycle H x s) :
     x<n ∧ ∀ v∈s,v<n := by
   have h' := trail_all_vertices_bounded wf h
-  exact ⟨h' x (List.mem_cons_self ..),fun v hv=>h' v (List.mem_cons_of_mem _ (List.mem_append.mpr (Or.inl hv)))⟩
+  exact ⟨h' x (List.mem_cons_self),fun v hv=>h' v (List.mem_cons_of_mem _ (List.mem_append.mpr (Or.inl hv)))⟩
 
 theorem validWindows_mono {H K:List Triple} {s:List Nat}
     (h:validWindows H s) (sub:∀ e∈H,e∈K) : validWindows K s := by

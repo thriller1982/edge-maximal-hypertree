@@ -1,4 +1,9 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
+
 namespace Hypertree.Portal
 -- State indexing: (family, side, secondary side/face, orientation).
 def totalStates : Nat := 96

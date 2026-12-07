@@ -1,23 +1,11 @@
-import LinearMain
-import ClippedMain
+module
+
+public import LinearMain
+public import ClippedMain
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
-
-def partA (L:List Nat) (p:Nat→Bool) := L.filter p
-def partB (L:List Nat) (p:Nat→Bool) := L.filter fun x=>!(p x)
-
-def orderedInside (L:List Nat) (g:Nat→Nat→Bool) := tally L (degree L g)
-def crossPresent (L:List Nat) (p:Nat→Bool) (g:Nat→Nat→Bool) :=
-    tally (partB L p) (degree (partA L p) g)
-def crossAbsent (L:List Nat) (p:Nat→Bool) (g:Nat→Nat→Bool) :=
-    (partA L p).length*(partB L p).length-crossPresent L p g
-
-def bipartiteDistance (L:List Nat) (p:Nat→Bool) (g:Nat→Nat→Bool) :=
-  orderedInside (partA L p) g+orderedInside (partB L p) g+
-    2*crossAbsent L p g
-
-def imbalance (L:List Nat) (p:Nat→Bool) :=
-  ((partA L p).length-(partB L p).length)+((partB L p).length-(partA L p).length)
 
 theorem parts_imbalance_identity (a b:Nat) :
     (a+b)*(a+b)=4*(a*b)+((a-b)+(b-a))*((a-b)+(b-a)) := by
@@ -143,7 +131,7 @@ theorem shadow_gap_budget {n:Nat} {H:List Triple} (h:SemicycleSaturated n H)
   let g:=degree L (shadowCompl H)
   let f:=degree L (nonisoBool H)
   have hh : tally L (fun x=>g x+f x+1)=tally L (fun _=>n) :=
-    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range n) x hx)
+    tally_ext L _ _ (by intro x hx; simpa [L,g,f] using row_partition H L (List.nodup_range (n := n)) x hx)
   rw [tally_add,tally_add,tally_const,tally_const] at hh
   simp only [L,List.length_range,Nat.mul_one] at hh
   change tally L g+tally L f+n=n*n at hh
@@ -171,7 +159,7 @@ theorem saturated_shadow_stability {n:Nat} {H:List Triple}
     rw [List.length_range]
     unfold D
     omega
-  obtain ⟨p,A,B,C⟩:=oneCommon_stability (List.nodup_range n) (shadowCompl_symm H) (shadowCompl_oneCommon h) H0
+  obtain ⟨p,A,B,C⟩:=oneCommon_stability (List.nodup_range (n := n)) (shadowCompl_symm H) (shadowCompl_oneCommon h) H0
   have H1:=shadow_gap_budget h hn
   change 3*D≤_ at H1
   simp only [List.length_range] at A B C

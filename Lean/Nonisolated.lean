@@ -1,4 +1,9 @@
-import Wedge
+module
+
+public import Wedge
+
+@[expose] public section
+
 namespace Hypertree
 
 def Adj (H : List Triple) (e f : Triple) : Prop :=

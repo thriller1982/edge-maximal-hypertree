@@ -1,5 +1,9 @@
-import CloseTrail
-import PortNetwork
+module
+
+public import CloseTrail
+public import PortNetwork
+
+@[expose] public section
 
 namespace Hypertree
 

@@ -1,4 +1,8 @@
-import GlobalAccount
+module
+
+public import GlobalAccount
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -37,11 +41,11 @@ theorem full_row_partition (H:List Triple) (L:List Nat) (nd:L.Nodup)
 theorem full_total_partition (H:List Triple) (n:Nat) :
     let L:=List.range n; tally L (degree L (fullCompl H)) + tally L (degree L (shadowBool H))+n=n*n := by
   intro L
-  have hlen : L.length=n := List.length_range n
+  have hlen : L.length=n := List.length_range
   have hx := tally_ext L
     (fun u=>degree L (fullCompl H) u+degree L (shadowBool H) u+1) (fun _=>n) (by
       intro a ha
-      simpa only [hlen] using full_row_partition H L (List.nodup_range n) a ha)
+      simpa only [hlen] using full_row_partition H L (List.nodup_range (n := n)) a ha)
   rw [tally_add,tally_add,tally_const,tally_const] at hx
   simpa only [hlen,Nat.mul_one] using hx
 
@@ -129,7 +133,7 @@ theorem saturated_lower_finite {H:List Triple} {n d:Nat}
     intro a ha hh
     have hpos : 0<D a := Nat.lt_of_lt_of_le (by omega : 0<d) (of_decide_eq_true hh)
     unfold r s
-    simp only [hh,if_true,dif_pos (And.intro ha hpos)]
+    simp only [hh,ite_true,dite_eq_left (And.intro ha hpos)]
     exact Classical.choose_spec (hW a ha hpos)
   have hL : ∀ a∈L, high L g d a=false→r a=0 := by
     intro a _ hh
@@ -141,7 +145,7 @@ theorem saturated_lower_finite {H:List Triple} {n d:Nat}
   have hG : G+T+n=n*n := full_total_partition H n
   have hS : n*n≤2*S+4*n := nonisolated_ordered_bound hMax
   have hG' : Q*G ≤ W+Q*n+2*(Q*(n*d)) := by
-    have h := wedges_graph_lower L g r d Q (fullCompl_symm H) (List.nodup_range n) (by omega) hH hL
+    have h := wedges_graph_lower L g r d Q (fullCompl_symm H) (List.nodup_range (n := n)) (by omega) hH hL
     simpa only [L,List.length_range] using h
   have hB := total_account hMax hd hH hL
   rw [account_value hMax] at hB

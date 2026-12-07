@@ -1,5 +1,9 @@
-import PartitionStability
-import PortSkeleton
+module
+
+public import PartitionStability
+public import PortSkeleton
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -139,10 +143,10 @@ theorem chosenInternalPair_witness (p:Nat→Bool) (e:Triple) :
   by_cases A:p a=p b
   · simp [A]
   · by_cases B:p a=p c
-    · rw [if_neg A,if_pos B]
+    · rw [ite_eq_right A,ite_eq_left B]
       simp [B]
     · have P:p b=p c := by cases ha:p a <;> cases hb:p b <;> cases hc:p c <;> simp_all
-      rw [if_neg A,if_neg B]
+      rw [ite_eq_right A,ite_eq_right B]
       simp [P]
 
 theorem isolated_edges_len {H:List Triple} {n:Nat} (W:WellFormed n H) (p:Nat→Bool) :
@@ -205,7 +209,7 @@ theorem len_fullOnly {H:List Triple} {n:Nat} (_W:WellFormed n H) :
   classical
   let L:=List.range n
   let P:=OrderedPairs L (FullOnly H)
-  have nd:P.Nodup := (nodup_pairDomain L (List.nodup_range _)).filter _
+  have nd:P.Nodup := (nodup_pairDomain L (List.nodup_range (n := _))).filter _
   have sub : ∀ p∈P,p∈(isolatedEdges H).flatMap boundaryPairs := by
     intro p hp
     obtain ⟨a,b⟩:=p
@@ -231,7 +235,7 @@ theorem mismatch_full_le (H:List Triple) (n:Nat) (p:Nat→Bool) :
   let A:=OrderedPairs L (Mismatch p (fullCompl H))
   let B:=OrderedPairs L (Mismatch p (shadowCompl H))
   let C:=OrderedPairs L (FullOnly H)
-  have nd:A.Nodup := (nodup_pairDomain L (List.nodup_range n)).filter _
+  have nd:A.Nodup := (nodup_pairDomain L (List.nodup_range (n := n))).filter _
   have S : ∀ p∈A,p∈B++C := by
     intro x hx
     obtain ⟨a,b⟩:=x

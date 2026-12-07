@@ -1,4 +1,8 @@
-import Completion
+module
+
+public import Completion
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -51,7 +55,7 @@ theorem valid_vertex_close {H:List Triple} {a b x:Nat} (p:List Nat)
     Semicycle (canonical a b x::H) x (p++[a,b]) := by
   let K:=canonical a b x::H
   have hV := validWindows_mono hv (K:=K) (fun e he=>List.mem_cons_of_mem _ he)
-  have he : Has K a b x := ⟨d,List.mem_cons_self ..⟩
+  have he : Has K a b x := ⟨d,List.mem_cons_self⟩
   have win := windows_nodup_of_vertices hv hn
   have W : canonical a b x∉windows (x::p++[a,b]) := fun eh=>hm (has_window_mem hv _ eh)
   refine ⟨by simp,?_,?_⟩

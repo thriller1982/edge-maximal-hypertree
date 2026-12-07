@@ -1,4 +1,9 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
+
 namespace Hypertree.Weighted
 
 /-- Scaled local inequality on a nonisolated tight component.

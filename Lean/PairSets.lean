@@ -1,4 +1,8 @@
-import ComponentSize
+module
+
+public import ComponentSize
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -41,9 +45,6 @@ theorem nodup_pairDomain (L : List Nat) (hd:L.Nodup) : (pairDomain L).Nodup := b
         exact ha (hv' ▸ hv)
   exact nh L hd
 
-noncomputable def shadowBool (H : List Triple) (a b : Nat) : Bool :=
-  @decide (Shadow H a b) (Classical.propDecidable _)
-
 theorem shadowBool_iff (H : List Triple) (a b : Nat) :
     shadowBool H a b=true ↔ Shadow H a b := by
   classical
@@ -58,9 +59,6 @@ theorem shadowBool_symm (H : List Triple) (a b : Nat) : shadowBool H a b=shadowB
   · have h := (shadowBool_iff H b a).2 (shadow_symm ((shadowBool_iff H a b).1 h1))
     rw [h2] at h
     cases h
-
-noncomputable def fullCompl (H : List Triple) (a b : Nat) : Bool :=
-  !(a==b || shadowBool H a b)
 
 theorem fullCompl_iff (H : List Triple) (a b : Nat) :
     fullCompl H a b=true ↔ a≠b ∧ ¬Shadow H a b := by
@@ -149,7 +147,7 @@ theorem codeg_of_component_bound {H : List Triple} {n a b : Nat} {z : Triple}
       intro x hx
       obtain ⟨e,he,he'⟩ := (hpoint x hx).1
       exact cv.2.2.1 _ he _ he'
-    exact Nat.le_trans (length_le_mem L vs ((List.nodup_range n).filter _) hsub) cv.1
+    exact Nat.le_trans (length_le_mem L vs ((List.nodup_range (n := n)).filter _) hsub) cv.1
   · intro hp
     have neq : L≠[] := by
       intro h
@@ -190,7 +188,7 @@ theorem codeg_of_component_sharp {H : List Triple} {n a b : Nat} {z : Triple}
     · exact (point x hx).2
   have hn : ([a,b,c]++L).Nodup := by
     simp only [List.Nodup,List.pairwise_append]
-    refine ⟨?_,(List.nodup_range n).filter _,?_⟩
+    refine ⟨?_,(List.nodup_range (n := n)).filter _,?_⟩
     · have ⟨h1,h2,h3⟩ := C.1
       simp [List.nodup_cons,h1,h2,h3]
     · intro x hx y hy he
@@ -260,7 +258,7 @@ theorem codeg_of_component_four_excluded {H : List Triple} {n a b : Nat} {z : Tr
     · exact hsh u hu
   have nd : ([i,j,c,d]++L).Nodup := by
     simp only [List.Nodup,List.pairwise_append]
-    refine ⟨?_,(List.nodup_range n).filter _,?_⟩
+    refine ⟨?_,(List.nodup_range (n := n)).filter _,?_⟩
     · obtain ⟨h1,h2,h3⟩:=hc.1
       obtain ⟨h4,h5,h6⟩:=hd.1
       simp [List.nodup_cons,h1,h2,h3,h5,h6,hi_d]

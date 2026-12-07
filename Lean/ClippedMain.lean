@@ -1,6 +1,10 @@
-import ClippedEnergy
-import ClippedLocal
-import LinearMain
+module
+
+public import ClippedEnergy
+public import ClippedLocal
+public import LinearMain
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -110,7 +114,7 @@ theorem saturated_shadow_tradeoff_9 {H:List Triple} {n:Nat} (h:SemicycleSaturate
   let t:=fun a=>w a*C a
   have recipro (a:Nat) (ha:a∈L) (p:0<D a) : w a*(D a*C a)=Q := by
     dsimp [w]
-    rw [dif_pos ⟨ha,p⟩]
+    rw [dite_eq_left ⟨ha,p⟩]
     exact Classical.choose_spec (E a ha (Nat.mul_pos p (Nat.lt_of_lt_of_le (by decide) (Nat.le_max_left 5 (D a)))))
   have hS : ∀ a∈L, 0<D a→s a*C a=Q := by
     intro a ha p
@@ -149,7 +153,7 @@ theorem saturated_shadow_tradeoff_9 {H:List Triple} {n:Nat} (h:SemicycleSaturate
   have hG' := congrArg (Nat.mul K) hG
   change K*(G+T+n)=K*(n*n) at hG'
   simp only [Nat.mul_add] at hG'
-  have cost := clipped_graph_budget L g s t Q (fullCompl_symm H) (List.nodup_range n) hS hT
+  have cost := clipped_graph_budget L g s t Q (fullCompl_symm H) (List.nodup_range (n := n)) hS hT
   have hh : 2*(K*G)+5*F≤2*(Q*W)+7*(K*n) := by simpa only [L,List.length_range] using cost
   have claim : 6*(K*S)+2*(K*(n*n))≤40*(K*H.length)+9*(K*n) := by omega
   have claim' : K*(6*S+2*(n*n))≤K*(40*H.length+9*n) := by

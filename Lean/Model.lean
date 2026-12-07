@@ -1,55 +1,13 @@
-import Init
+module
+
+public import StatementModel
+
+@[expose] public section
+
 namespace Hypertree
-
-abbrev Triple := Nat × Nat × Nat
-
-def canonical (a b c : Nat) : Triple :=
-  let lo := min a (min b c)
-  let hi := max a (max b c)
-  (lo, a + b + c - lo - hi, hi)
-
-def Distinct (a b c : Nat) : Prop := a ≠ b ∧ a ≠ c ∧ b ≠ c
-
-def Has (H : List Triple) (a b c : Nat) : Prop :=
-  Distinct a b c ∧ canonical a b c ∈ H
-
-def windows : List Nat → List Triple
-  | a :: b :: c :: t => canonical a b c :: windows (b :: c :: t)
-  | _ => []
-
-def validWindows (H : List Triple) : List Nat → Prop
-  | a :: b :: c :: t => Has H a b c ∧ validWindows H (b :: c :: t)
-  | _ => True
-
-def Trail (H : List Triple) (s : List Nat) : Prop :=
-  s.length ≥ 3 ∧ validWindows H s ∧ (windows s).Nodup
-
-def Semicycle (H : List Triple) (a : Nat) (s : List Nat) : Prop :=
-  Trail H (a :: (s ++ [a]))
-
-def CycleFree (H : List Triple) : Prop := ∀ a s, ¬ Semicycle H a s
-
-def ChainConnected (n : Nat) (H : List Triple) : Prop :=
-  ∀ a b, a < n → b < n → a ≠ b →
-    ∃ s, Trail H s ∧ s.head? ≠ s.getLast? ∧ a ∈ s ∧ b ∈ s ∧ ∀ v ∈ s, v < n
-
-def WellFormed (n : Nat) (H : List Triple) : Prop :=
-  H.Nodup ∧ ∀ e ∈ H, e.1 < e.2.1 ∧ e.2.1 < e.2.2 ∧ e.2.2 < n
-
-def EdgeMaximal (n : Nat) (H : List Triple) : Prop :=
-  WellFormed n H ∧ ChainConnected n H ∧ CycleFree H ∧
-    ∀ a b c, a < b → b < c → c < n → (a,b,c) ∉ H →
-      ∃ x s, Semicycle ((a,b,c) :: H) x s ∧ x < n ∧ ∀ v ∈ s, v < n
-
-def SemicycleSaturated (n : Nat) (H : List Triple) : Prop :=
-  WellFormed n H ∧ CycleFree H ∧
-    ∀ a b c, a < b → b < c → c < n → (a,b,c) ∉ H →
-      ∃ x s, Semicycle ((a,b,c) :: H) x s ∧ x < n ∧ ∀ v ∈ s, v < n
 
 theorem EdgeMaximal.saturated {n:Nat} {H:List Triple} (h:EdgeMaximal n H) :
     SemicycleSaturated n H := ⟨h.1,h.2.2.1,h.2.2.2⟩
-
-def Shadow (H : List Triple) (a b : Nat) : Prop := ∃ c, Has H a b c
 
 theorem canon_rotate (a b c : Nat) : canonical a b c = canonical b c a := by
   unfold canonical

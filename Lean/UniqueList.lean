@@ -1,4 +1,8 @@
-import Completion
+module
+
+public import Completion
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -12,7 +16,7 @@ theorem uniqueList_mem {α:Type} [DecidableEq α] {a:α} {L:List α} :
   | nil => simp [uniqueList]
   | cons b L ih =>
     by_cases h : b∈uniqueList L
-    · rw [uniqueList,if_pos h,ih]
+    · rw [uniqueList,ite_eq_left h,ih]
       have H : b∈L := ih.mp h
       constructor
       · exact List.mem_cons_of_mem _
@@ -20,7 +24,7 @@ theorem uniqueList_mem {α:Type} [DecidableEq α] {a:α} {L:List α} :
         obtain rfl|m:=List.mem_cons.mp m
         · exact H
         · exact m
-    · rw [uniqueList,if_neg h,List.mem_cons,List.mem_cons,ih]
+    · rw [uniqueList,ite_eq_right h,List.mem_cons,List.mem_cons,ih]
 
 theorem uniqueList_nodup {α:Type} [DecidableEq α] (L:List α) :
     (uniqueList L).Nodup := by
@@ -52,7 +56,7 @@ theorem sealed_mono {H K:List Triple} {a b c:Nat} (S:Extends H K)
   refine ⟨x,s,t.1,validWindows_mono t.2.1 ?_,t.2.2⟩
   intro e he
   obtain rfl|he:=List.mem_cons.mp he
-  · exact List.mem_cons_self ..
+  · exact List.mem_cons_self
   · exact List.mem_cons_of_mem _ (S _ he)
 
 theorem sealed_excludes {H K:List Triple} {a b c:Nat} (S:Extends H K)

@@ -1,4 +1,8 @@
-import GenPortDeck
+module
+
+public import GenPortDeck
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

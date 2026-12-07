@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Hypertree.sharp_asymptotic",
+    "Hypertree.conjecture10_false",
+    "Hypertree.saturated_lower_15",
+    "Hypertree.saturated_edge_stability",
+    "Hypertree.Portal.Reuse.diagonal_power_upper"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

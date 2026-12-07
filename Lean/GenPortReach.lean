@@ -1,4 +1,8 @@
-import GenPortHubs
+module
+
+public import GenPortHubs
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 

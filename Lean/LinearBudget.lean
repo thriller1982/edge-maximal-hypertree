@@ -1,4 +1,8 @@
-import LinearGraph
+module
+
+public import LinearGraph
+
+@[expose] public section
 
 namespace Hypertree.Weighted
 

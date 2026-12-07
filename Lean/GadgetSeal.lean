@@ -1,4 +1,8 @@
-import PortalGadgets
+module
+
+public import PortalGadgets
+
+@[expose] public section
 
 namespace Hypertree
 

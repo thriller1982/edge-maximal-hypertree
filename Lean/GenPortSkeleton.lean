@@ -1,4 +1,8 @@
-import GenDenseDeck
+module
+
+public import GenDenseDeck
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 
@@ -39,22 +43,22 @@ theorem template_in_candidates {X:APSet} {r e k:Nat} (B:r≤deckWidth X*deckSize
       exact Or.inl (Or.inl (Or.inl (List.mem_flatMap.mpr ⟨s0,by cases s0 <;> decide,
         List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,List.mem_map.mpr
           ⟨l,List.mem_range.mpr hl,rfl⟩⟩⟩)))
-    · exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨p,hp,List.mem_cons_self ..⟩)))
+    · exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨p,hp,List.mem_cons_self⟩)))
   | port p hp =>
     obtain ⟨u,hu,rfl⟩:=(denseDeck_port_mem B).mp hp
     exact Or.inl (Or.inl (Or.inr (List.mem_flatMap.mpr ⟨u,hu,
-      List.mem_cons_of_mem _ (List.mem_cons_self ..)⟩)))
+      List.mem_cons_of_mem _ (List.mem_cons_self)⟩)))
   | entrance h f hh =>
     apply Or.inl
     apply Or.inr
     apply List.mem_flatMap.mpr
     refine ⟨h,hh,?_⟩
     cases f
-    · exact List.mem_cons_self ..
-    · exact List.mem_cons_of_mem _ (List.mem_cons_self ..)
+    · exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (List.mem_cons_self)
   | center h hh =>
     exact Or.inl (Or.inr (List.mem_flatMap.mpr ⟨h,hh,
-      List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))⟩))
+      List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))⟩))
   | leaf h k f hh hk same LT =>
     obtain ⟨s,i,hi,rfl⟩:=(denseDeck_hub_mem B).mp hh
     obtain ⟨t,jj,hj,rfl⟩:=(denseDeck_hub_mem B).mp hk

@@ -1,5 +1,9 @@
-import Reversal
-import Locality
+module
+
+public import Reversal
+public import Locality
+
+@[expose] public section
 
 namespace Hypertree
 

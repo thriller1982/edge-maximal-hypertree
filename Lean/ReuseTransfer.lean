@@ -1,5 +1,9 @@
-import ReuseRoles
-import FreePair
+module
+
+public import ReuseRoles
+public import FreePair
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

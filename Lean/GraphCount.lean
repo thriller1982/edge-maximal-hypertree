@@ -1,11 +1,10 @@
-import Init
+module
+
+public import StatementModel
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
-
-def tally (L : List Nat) (f : Nat → Nat) : Nat := (L.map f).sum
-
-def degree (L : List Nat) (g : Nat → Nat → Bool) (v : Nat) : Nat :=
-  (L.filter (g v)).length
 
 theorem count_overlap (L : List Nat) (f g : Nat → Bool) :
     (L.filter f).length+(L.filter g).length ≤ L.length+(L.filter (fun x => f x && g x)).length := by
@@ -26,7 +25,7 @@ theorem unique_filter_bound (L : List Nat) (f : Nat→Bool)
     · have hempty : l.filter f=[] := by
         apply List.filter_eq_nil_iff.mpr
         intro b hb hfb
-        have hab := h a (List.mem_cons_self ..) b (List.mem_cons_of_mem _ hb) hf hfb
+        have hab := h a (List.mem_cons_self) b (List.mem_cons_of_mem _ hb) hf hfb
         exact ha (hab ▸ hb)
       simp [List.filter_cons,hf,hempty]
 
@@ -49,7 +48,7 @@ theorem tally_bound (L : List Nat) (f : Nat→Nat) (k : Nat)
   induction L with
   | nil => simp [tally]
   | cons a l ih =>
-    have h1 := h a (List.mem_cons_self ..)
+    have h1 := h a (List.mem_cons_self)
     have h2 := ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
     simp [tally,Nat.add_mul] at *
     omega
@@ -65,7 +64,7 @@ theorem exists_max_degree (g : Nat→Nat→Bool) :
       intro _
       by_cases he:l=[]
       · subst l
-        refine ⟨a,List.mem_cons_self ..,?_⟩
+        refine ⟨a,List.mem_cons_self,?_⟩
         simp
       · obtain ⟨b,hb,hmax⟩ := ih he
         by_cases hab:f a≤f b
@@ -74,7 +73,7 @@ theorem exists_max_degree (g : Nat→Nat→Bool) :
           obtain rfl | hyl := List.mem_cons.mp hy
           · exact hab
           · exact hmax y hyl
-        · refine ⟨a,List.mem_cons_self ..,?_⟩
+        · refine ⟨a,List.mem_cons_self,?_⟩
           intro y hy
           obtain rfl | hyl := List.mem_cons.mp hy
           · exact Nat.le_refl _

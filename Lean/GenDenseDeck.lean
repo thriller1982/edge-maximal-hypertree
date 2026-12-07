@@ -1,4 +1,8 @@
-import GenPortReach
+module
+
+public import GenPortReach
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 
@@ -6,7 +10,7 @@ theorem old_label_iff {X:APSet} {r:Nat} {x:Nat} : x∈oldLabels r ↔
     ∃ h∈deckHubs X r, ∃ f, x=h.x f := by
   have eq (s f:Bool) (i:Nat) : oldCode (4*i+ot s f)=(indexedHub X s i).x f := by
     cases s <;> cases f <;> simp only [oldCode,ot,bit,indexedHub,HInfo.x,hubIndex,
-      if_true,if_false,Bool.false_eq_true] <;> congr 1 <;> omega
+      ite_true,ite_false,Bool.false_eq_true] <;> congr 1 <;> omega
   constructor
   · intro h
     obtain ⟨t,ht,rfl⟩ := List.mem_map.mp h

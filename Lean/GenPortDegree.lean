@@ -1,4 +1,8 @@
-import GenPortSkeleton
+module
+
+public import GenPortSkeleton
+
+@[expose] public section
 
 namespace Hypertree.Portal.APSupply
 
@@ -144,7 +148,7 @@ theorem denseDegree_exact {X:APSet} {r e:Nat} (B:r≤deckWidth X*deckSize X) :
     rw [eq] at T
     refine ⟨p,hp,eq,?_,atPort_unmap (sparse_dense O P) T⟩
     unfold F
-    rw [dif_pos ha,eq,unmap_port (sparse_dense O P)]
+    rw [dite_eq_left ha,eq,unmap_port (sparse_dense O P)]
   have good : ∀ a∈L,F a∈expandedDigits X := by
     intro a ha
     obtain ⟨p,hp,_,eq,_⟩:=recover a ha
@@ -159,7 +163,7 @@ theorem denseDegree_exact {X:APSet} {r e:Nat} (B:r≤deckWidth X*deckSize X) :
       e1.trans ((congrArg _ DEq).trans f1.symm)
     obtain ⟨hs,fs⟩:=((denseDeck X r e B).port_unique _ (W a ha).h_mem _ (W b hb).h_mem _ _ EQ)
     rw [(W a ha).old,(W b hb).old,hs,fs]
-  have nd : L.Nodup := (List.nodup_range _).filter _
+  have nd : L.Nodup := (List.nodup_range (n := _)).filter _
   have ndF : (L.map F).Nodup := List.pairwise_map.mpr
     (nd.imp_of_mem (fun a b hne e=>hne (injection _ a _ b e)))
   have len := length_le_mem (L.map F) (expandedDigits X) ndF (by

@@ -1,4 +1,8 @@
-import WedgeGraph
+module
+
+public import WedgeGraph
+
+@[expose] public section
 
 namespace Hypertree
 

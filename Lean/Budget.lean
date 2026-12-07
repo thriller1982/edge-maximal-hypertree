@@ -1,4 +1,9 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
+
 namespace Hypertree.Budget
 
 /-- Local resource account; `a` counts pairs which start a three-window tight chain. -/

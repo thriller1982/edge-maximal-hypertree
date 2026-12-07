@@ -1,6 +1,10 @@
-import DiagonalDeck
-import DenseDeck
-import PortSkeleton
+module
+
+public import DiagonalDeck
+public import DenseDeck
+public import PortSkeleton
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 
@@ -14,7 +18,7 @@ theorem old_label_iff {X:DiagWidth} {r:Nat} {x:Nat} : x∈oldLabels r ↔
     ∃ h∈diagHubs (width X) r, ∃ f, x=h.x f := by
   have eq (s f:Bool) (i:Nat) : oldCode (4*i+ot s f)=(diagHub (width X) s i).x f := by
     cases s <;> cases f <;> simp only [oldCode,ot,bit,diagHub,HInfo.x,hubIndex,Hypertree.Portal.ot,Hypertree.Portal.bit,
-      if_true,if_false,Bool.false_eq_true] <;> congr 1 <;> omega
+      ite_true,ite_false,Bool.false_eq_true] <;> congr 1 <;> omega
   constructor
   · intro h
     obtain ⟨t,ht,rfl⟩ := List.mem_map.mp h

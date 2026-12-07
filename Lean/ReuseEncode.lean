@@ -1,4 +1,8 @@
-import ReuseGeom
+module
+
+public import ReuseGeom
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 set_option maxRecDepth 8192

@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-MODULES = ("Model Reversal Locality Locate Wedge Budget WeightedBudget Nonisolated "
+MODULES = ("StatementModel Model Reversal Locality Locate Wedge Budget WeightedBudget Nonisolated "
            "GraphCount ShadowCount WedgeGraph Components ComponentSize PairSets "
            "LocalAccount GlobalAccount Main ModelAudit LinearGraph LinearBudget "
            "LinearLocal ExactGraph LinearMain Audit").split()
@@ -59,8 +59,8 @@ def lean_module(lean: str, root: Path, work: Path, name: str, env: dict) -> str:
     peak = 0
     with (work / f"{name}.txt").open("wb") as log:
         with subprocess.Popen(
-            [lean, "-j1", "-M768", "--trust=0", "-o",
-             str(work / f"{name}.olean"), f"Lean/{name}.lean"],
+            [lean, "-j1", "-M768", "--trust=0", f"--root={root / 'Lean'}", "-o",
+             str(work / f"{name}.olean"), str(root / "Lean" / f"{name}.lean")],
             cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT,
         ) as process:
             while True:
@@ -93,13 +93,13 @@ def main() -> None:
     env.pop("LEAN_SRC_PATH", None)
     version = subprocess.check_output([lean, "--version"], env=env, text=True).strip()
     print(version, flush=True)
-    if re.match(r"^Lean \(version 4\.14\.0,", version) is None:
-        raise RuntimeError("Lean must be exactly 4.14.0")
+    if re.match(r"^Lean \(version 4\.35\.0-rc2,", version) is None:
+        raise RuntimeError("Lean must be exactly 4.35.0-rc2")
     print(f"Python {sys.version.split()[0]} (standard library only)", flush=True)
     modules = MODULES + (root / ".upper-modules").read_text(encoding="utf-8").split()
     actual = {p.stem for p in (root / "Lean").glob("*.lean")}
-    if len(modules) != 95 or len(set(modules)) != 95 or set(modules) != actual:
-        raise RuntimeError("Module list does not match the expected 95 sources")
+    if len(modules) != 96 or len(set(modules)) != 96 or set(modules) != actual:
+        raise RuntimeError("Module list does not match the expected 96 sources")
     previous = {"Init"}
     for name in modules:
         source = (root / "Lean" / f"{name}.lean").read_text(encoding="utf-8")
@@ -107,11 +107,11 @@ def main() -> None:
         source = re.sub(r"(?m)--[^\n]*", "", source)
         if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|partial)\b", source):
             raise ValueError(f"Forbidden declaration or tactic: {name}")
-        imports = {i for line in re.findall(r"(?m)^\s*import[ \t]+([^\n]+)", source) for i in line.split()}
+        imports = {i for line in re.findall(r"(?m)^\s*(?:public )?import[ \t]+([^\n]+)", source) for i in line.split()}
         if not imports <= previous:
             raise ValueError(f"Unexpected imports in {name}: {imports - previous}")
         previous.add(name)
-    print("Checked 95 Lean sources for allowed imports and declarations", flush=True)
+    print("Checked 96 Lean sources for allowed imports and declarations", flush=True)
     audit = "".join(
         output for name in modules
         if (output := lean_module(lean, root, work, name, env)) is not None
@@ -132,7 +132,7 @@ def main() -> None:
              str(root / "tests"), str(root / "tests" / f"{test}.py")],
             cwd=root, env=env, check=True,
         )
-    print("WINDOWS VERIFY: PASS (95 modules, 131 axiom entries, 10 independent test suites)", flush=True)
+    print("WINDOWS VERIFY: PASS (96 modules, 131 axiom entries, 10 independent test suites)", flush=True)
 
 
 if __name__ == "__main__":

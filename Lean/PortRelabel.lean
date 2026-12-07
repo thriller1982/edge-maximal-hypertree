@@ -1,4 +1,8 @@
-import PortReach
+module
+
+public import PortReach
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -14,7 +18,7 @@ theorem rank_present {V:List Nat} {x:Nat} (h:x∈V) :
   obtain ⟨i,hi,he⟩:=List.getElem_of_mem h
   have e:∃ i,V[i]?=some x := ⟨i,List.getElem?_eq_some_iff.mpr ⟨hi,he⟩⟩
   unfold rank
-  rw [dif_pos e]
+  rw [dite_eq_left e]
   exact Classical.choose_spec e
 
 theorem rank_bound {V:List Nat} {x:Nat} (h:x∈V) :
@@ -25,12 +29,13 @@ theorem rank_bound {V:List Nat} {x:Nat} (h:x∈V) :
 theorem unrank_rank (V:List Nat) (x:Nat) : unrank V (rank V x)=x := by
   classical
   by_cases h:x∈V
-  · simp [unrank,rank_bound h,rank_present h]
+  · rw [unrank, ite_eq_left (rank_bound h), rank_present h]
+    rfl
   · have no : ¬∃ i:Nat,V[i]?=some x := by
       rintro ⟨i,hi⟩
       obtain ⟨hl,he⟩:=List.getElem?_eq_some_iff.mp hi
       exact h (he ▸ List.getElem_mem hl)
-    simp [rank,no,unrank,show ¬ V.length+x<V.length by omega]; omega
+    simp [rank,no,unrank,show ¬ V.length+x<V.length by omega]
     
 theorem rank_injective (V:List Nat) {x y:Nat} (H:rank V x=rank V y) : x=y :=
   (unrank_rank V x).symm.trans ((congrArg (unrank V) H).trans (unrank_rank V y))

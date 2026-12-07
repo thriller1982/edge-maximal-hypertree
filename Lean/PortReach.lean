@@ -1,5 +1,9 @@
-import PortHubs
-import CloseTrail
+module
+
+public import PortHubs
+public import CloseTrail
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -89,10 +93,10 @@ theorem cross_valid {G:Geometry} {H:List Triple}
     have bt : q.s=true := by cases hq' : q.s <;> simp_all
     have X:=backbone_has C (F p ph.1 q qh.1 hSX)
     change validWindows H (h.x f::(if h.s then _ else _)++[k.x g,k.x (!g)])
-    simp only [hs,Bool.false_eq_true,if_false, List.cons_append,List.nil_append,validWindows]
+    simp only [hs,Bool.false_eq_true,ite_false, List.cons_append,List.nil_append,validWindows]
     change Has H (h.x (!f)) p.q (iface p) at hE0
     change Has H (iface q) q.q (k.x g) at hE1
-    simp only [iface,bs,bt,if_false,if_true,Bool.false_eq_true] at hE0 hE1
+    simp only [iface,bs,bt,ite_false,ite_true,Bool.false_eq_true] at hE0 hE1
     exact ⟨hc0',hE0,has_rev hP0,has_rev hB0,has_swap X,
       swap_has_tail hB1,has_swap hP1,hE1,hc1,True.intro⟩
   | true =>
@@ -100,10 +104,10 @@ theorem cross_valid {G:Geometry} {H:List Triple}
     have bt : q.s=false := by cases hq' : q.s <;> simp_all
     have X:=backbone_has C (F q qh.1 p ph.1 (Ne.symm hSX))
     change validWindows H (h.x f::(if h.s then _ else _)++[k.x g,k.x (!g)])
-    simp only [hs,if_true,List.cons_append,List.nil_append,validWindows]
+    simp only [hs,ite_true,List.cons_append,List.nil_append,validWindows]
     change Has H (h.x (!f)) p.q (iface p) at hE0
     change Has H (iface q) q.q (k.x g) at hE1
-    simp only [iface,bs,bt,if_false,if_true,Bool.false_eq_true] at hE0 hE1
+    simp only [iface,bs,bt,ite_false,ite_true,Bool.false_eq_true] at hE0 hE1
     exact ⟨hc0',hE0,has_rotate (has_rotate hP0),has_rotate hB0,has_rotate (has_rotate X),
       hB1,hP1,hE1,hc1,True.intro⟩
 
@@ -136,7 +140,7 @@ theorem cross_nodup {G:Geometry} {h k:HInfo} (hh:h∈G.hubs) (hk:k∈G.hubs)
       else [h.x (!f),p.q,p.w,p.z,G.apex,q.w,q.z,q.q])++[k.x g,k.x (!g)]).map G.tag).Nodup
     cases e0:h.s <;> cases e1:k.s <;> try exact False.elim (S (e0.trans e1.symm))
     all_goals
-      simp only [e0,Bool.false_eq_true,if_false,if_true,List.cons_append,List.nil_append,List.map_cons,
+      simp only [e0,Bool.false_eq_true,ite_false,ite_true,List.cons_append,List.nil_append,List.map_cons,
         List.map_nil,h0,h1,h2,h3,ha,pz,pw,pq,qz,qw,qq,e1]
       cases f <;> cases g <;> decide
 

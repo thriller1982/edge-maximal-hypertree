@@ -1,4 +1,8 @@
-import GadgetSeal
+module
+
+public import GadgetSeal
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -80,7 +84,7 @@ theorem multiPortal_bound {N Q:Nat} {H:List Triple}
   have hk:=cycleFree_size_le_pairs HW FC
   let L:=List.range (N+Q)
   let S:=pairSupport L K
-  have hd : S.Nodup := (nodup_pairDomain L (List.nodup_range _)).filter _
+  have hd : S.Nodup := (nodup_pairDomain L (List.nodup_range (n := _))).filter _
   have hp : ∀ e∈S,e∈portalCoverPairs N Q := by
     intro e he
     obtain ⟨a,b⟩ := e

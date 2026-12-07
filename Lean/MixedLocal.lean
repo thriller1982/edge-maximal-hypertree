@@ -1,12 +1,11 @@
-import FullShadowStability
-import FreePair
+module
+
+public import FullShadowStability
+public import FreePair
+
+@[expose] public section
 
 namespace Hypertree
-
-def mixedFlag (p:Nat→Bool) (e:Triple) :=
-    (p e.1 != p e.2.1) || (p e.1 != p e.2.2)
-
-def mixedEdges (p:Nat→Bool) (H:List Triple) := H.filter (mixedFlag p)
 
 noncomputable def sameSupport (L:List Nat) (p:Nat→Bool) (H:List Triple) :=
     (pairSupport L H).filter fun (a,b)=>p a==p b
@@ -111,7 +110,7 @@ theorem sameSupport_singleton {L:List Nat} (nd:L.Nodup) (p:Nat→Bool) (e:Triple
     intro a ha
     obtain ⟨a,b⟩:=a
     obtain ⟨_,_,⟨c,V⟩,_⟩:=sameSupport_mem.mp ha
-    exact List.not_mem_nil _ V.2
+    exact List.not_mem_nil V.2
   rw [Empty,List.length_nil,Nat.zero_add] at M
   cases T:mixedFlag p e
   · have B:=List.length_filter_le (fun (a,b)=>(p a==p b)&& !(shadowBool [] a b)) (boundaryPairs e)
@@ -130,21 +129,21 @@ theorem mixed_component_bound {H:List Triple} {n:Nat} {z:Triple} (W:WellFormed n
   let L:=List.range n
   let Test:=fun U:List Triple=>
     2*(mixedEdges p U).length+(sameSupport L p U).length≤4*U.length+2
-  have HB : Test [z] := sameSupport_singleton (List.nodup_range n) p z
+  have HB : Test [z] := sameSupport_singleton (List.nodup_range (n := n)) p z
   have HS : ∀ U,∀ a∈U,∀ b∈comp H z,b∉U→Adj H a b→Test U→Test (b::U) := by
     intro U a ha b hb _ A IH
-    have H0:=sameSupport_add (p:=p) (U:=U) (e:=b) (List.nodup_range n)
+    have H0:=sameSupport_add (p:=p) (U:=U) (e:=b) (List.nodup_range (n := n))
     have bH:=reach_end (mem_comp.mp hb)
     change _≤_ at IH
     unfold Test
     rw [List.length_cons]
     cases e:mixedFlag p b
     · have H1:=newSamePairs_shared (p:=p) W bH ha A
-      simp only [mixedEdges,List.filter_cons,e,Bool.false_eq_true,if_false,List.length_cons] at IH ⊢
+      simp only [mixedEdges,List.filter_cons,e,Bool.false_eq_true,ite_false,List.length_cons] at IH ⊢
       change (sameSupport L p (b::U)).length≤(sameSupport L p U).length+(newSamePairs U p b).length at H0
       omega
     · have H1:=newSamePairs_mixed (U:=U) e
-      simp only [mixedEdges,List.filter_cons,e,if_true,List.length_cons] at IH ⊢
+      simp only [mixedEdges,List.filter_cons,e,ite_true,List.length_cons] at IH ⊢
       change (sameSupport L p (b::U)).length≤(sameSupport L p U).length+(newSamePairs U p b).length at H0
       omega
   obtain ⟨U,Un,Um,UX⟩:=component_grow hz W.1 Test HB HS
@@ -163,8 +162,8 @@ theorem mixed_component_bound {H:List Triple} {n:Nat} {z:Triple} (W:WellFormed n
     have M : ∀ a,a∈sameSupport L p U ↔ a∈sameSupport L p (comp H z) := by
       rintro ⟨a,b⟩
       simp only [sameSupport_mem,Shadow,Has,Um]
-    have h1:=length_le_mem (sameSupport L p U) _ (sameSupport_nd (List.nodup_range n) p _) (fun a h=>(M a).mp h)
-    have h2:=length_le_mem (sameSupport L p (comp H z)) _ (sameSupport_nd (List.nodup_range n) p _) (fun a h=>(M a).mpr h)
+    have h1:=length_le_mem (sameSupport L p U) _ (sameSupport_nd (List.nodup_range (n := n)) p _) (fun a h=>(M a).mp h)
+    have h2:=length_le_mem (sameSupport L p (comp H z)) _ (sameSupport_nd (List.nodup_range (n := n)) p _) (fun a h=>(M a).mpr h)
     omega
   unfold Test at UX
   rwa [Hlen,mEq,sEq] at UX

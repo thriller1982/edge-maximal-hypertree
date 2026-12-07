@@ -1,5 +1,9 @@
-import PortRelabel
-import SparseUpper
+module
+
+public import PortRelabel
+public import SparseUpper
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
@@ -24,7 +28,7 @@ theorem old_code_inj {t u:Nat} (H:oldCode t=oldCode u) : t=u := by
 theorem old_labels_nodup (r:Nat) : (oldLabels r).Nodup := by
   unfold oldLabels List.Nodup
   rw [List.pairwise_map]
-  exact (List.nodup_range _).imp (fun g h=>g (old_code_inj h))
+  exact (List.nodup_range (n := _)).imp (fun g h=>g (old_code_inj h))
 
 theorem old_label_tag {r x:Nat} (h:x∈oldLabels r) : labTag x<4 := by
   obtain ⟨i,_,rfl⟩:=List.mem_map.mp h
@@ -35,7 +39,7 @@ theorem old_label_iff {j r:Nat} {x:Nat} : x∈oldLabels r ↔
     ∃ h∈deckHubs j r, ∃ f, x=h.x f := by
   have eq (s f:Bool) (i:Nat) : oldCode (4*i+ot s f)=(indexedHub j s i).x f := by
     cases s <;> cases f <;> simp only [oldCode,ot,bit,indexedHub,HInfo.x,hubIndex,
-      if_true,if_false,Bool.false_eq_true] <;> congr 1 <;> omega
+      ite_true,ite_false,Bool.false_eq_true] <;> congr 1 <;> omega
   constructor
   · intro h
     obtain ⟨t,ht,rfl⟩ := List.mem_map.mp h
@@ -128,7 +132,7 @@ theorem sparse_dense (O P:List Nat) (x:Nat) : sparseLabel O P (denseLabel O P x)
   by_cases h:x∈O
   · simp [sparseLabel,denseLabel,h,rank_bound h,unrank_rank]
   · simp [sparseLabel,denseLabel,h,show ¬ O.length+rank P x<O.length by omega]
-    rw [show O.length+rank P x-O.length=rank P x by omega,unrank_rank]
+    exact unrank_rank P x
 
 theorem dense_covers_old {O P:List Nat} (nd:O.Nodup) {x:Nat} (h:x<O.length) :
     ∃ a∈O, denseLabel O P a=x := by

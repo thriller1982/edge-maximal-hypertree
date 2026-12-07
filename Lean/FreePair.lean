@@ -1,4 +1,8 @@
-import StarExtension
+module
+
+public import StarExtension
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -209,7 +213,7 @@ theorem cycleFree_size_le_pairs {H:List Triple} {n:Nat}
         have hG : (a,b)∈G := mem_pairSupport.mpr
           ⟨List.mem_range.mpr hax.1,List.mem_range.mpr hax.2.1,⟨c,hc⟩⟩
         have hnx : (a,b)∉F := fun he=>hnot (mem_pairSupport.mp he).2.2
-        have hFn : F.Nodup := (nodup_pairDomain L (List.nodup_range n)).filter _
+        have hFn : F.Nodup := (nodup_pairDomain L (List.nodup_range (n := n))).filter _
         have hsub : ∀ p∈(a,b)::F,p∈G := by
           intro p hp
           obtain rfl|hp:=List.mem_cons.mp hp

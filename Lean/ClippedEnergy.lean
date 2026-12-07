@@ -1,4 +1,8 @@
-import ClippedCost
+module
+
+public import ClippedCost
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
 
@@ -30,7 +34,7 @@ theorem clipped_graph_budget (L:List Nat) (g:Nat→Nat→Bool) (s t:Nat→Nat) (
       have aa:0<D a := List.length_pos_of_mem (List.mem_filter.mpr ⟨hb,h⟩)
       have bb:0<D b := List.length_pos_of_mem (List.mem_filter.mpr ⟨ha,h'⟩)
       have Y:=clipped_pair_cost aa bb (S a ha aa) (S b hb bb) (T a ha aa) (T b hb bb)
-      simp only [K,E,R,X,B,h,h',if_true,Nat.mul_one]
+      simp only [K,E,R,X,B,h,h',ite_true,Nat.mul_one]
       rw [Nat.mul_comm (s a) (D b),Nat.mul_comm (s b) (D a),Nat.add_comm (D b*(s a)) (D a*(s b))]
       exact Y
   have hadd (f k:Nat→Nat→Nat) : t2 (fun a b=>f a b+k a b)=t2 f+t2 k := by

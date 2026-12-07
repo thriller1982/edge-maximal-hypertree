@@ -1,4 +1,8 @@
-import SmallShadow
+module
+
+public import SmallShadow
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -96,7 +100,7 @@ theorem few_mixed {H:List Triple} {n:Nat} (h:SemicycleSaturated n H)
   let S:=(sameSupport L p H).length
   let U:=(SmallSupport H H n).length
   let D:=bipartiteDistance L p (fullCompl H)
-  have card := same_support_lower (H:=H) (List.nodup_range n) p
+  have card := same_support_lower (H:=H) (List.nodup_range (n := n)) p
   simp only [List.length_range] at card
   change n*n≤2*S+2*D+2*n at card
   have E:=global_mixed_charge h.1 h.2.1 p
@@ -160,7 +164,7 @@ theorem saturated_edge_stability {H:List Triple} {n:Nat} (h:SemicycleSaturated n
   let b:=(partB L p).length
   let m:=H.length
   let z:=bipartiteDistance L p (fullCompl H)
-  have Lc : n=a+b := by simpa [L,a,b] using length_partition L p
+  have Lc : n=a+b := by simpa [L,a,b,partA,partB] using length_partition L p
   have m0:=saturated_lower_15 h
   have E0:40*m+15*n=5*(n*n)+E := by unfold E m; omega
   have m1:8*m≤n*n+E := by omega

@@ -1,5 +1,9 @@
-import PortDegree
-import LinearMain
+module
+
+public import PortDegree
+public import LinearMain
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

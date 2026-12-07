@@ -1,5 +1,9 @@
-import PortRoles
-import FreePair
+module
+
+public import PortRoles
+public import FreePair
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

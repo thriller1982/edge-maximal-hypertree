@@ -1,4 +1,8 @@
-import ReuseReach
+module
+
+public import ReuseReach
+
+@[expose] public section
 
 namespace Hypertree.Portal.Reuse
 

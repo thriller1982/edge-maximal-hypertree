@@ -1,4 +1,8 @@
-import PortNetwork
+module
+
+public import PortNetwork
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

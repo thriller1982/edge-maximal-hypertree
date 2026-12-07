@@ -1,4 +1,8 @@
-import SharpAsymptotic
+module
+
+public import SharpAsymptotic
+
+@[expose] public section
 
 namespace Hypertree.Portal
 

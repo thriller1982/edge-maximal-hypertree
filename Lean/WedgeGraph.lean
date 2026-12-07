@@ -1,4 +1,8 @@
-import ShadowCount
+module
+
+public import ShadowCount
+
+@[expose] public section
 
 namespace Hypertree.GraphCount
 
@@ -7,7 +11,7 @@ theorem tally_mono (L : List Nat) (f g : Nat→Nat) (h : ∀ a∈L, f a≤g a) :
   induction L with
   | nil => exact Nat.le_refl _
   | cons a l ih =>
-    have ha:=h a (List.mem_cons_self ..)
+    have ha:=h a (List.mem_cons_self)
     have ht:=ih (fun x hx=>h x (List.mem_cons_of_mem a hx))
     change f a+tally l f ≤ g a+tally l g
     omega
@@ -100,7 +104,7 @@ theorem sum_codeg_with_diagonal (L : List Nat) (g : Nat→Nat→Bool)
   intro w hw
   cases h:g v w
   · simp [h,tally_const]
-  · simp only [h,Bool.true_and,if_true]
+  · simp only [h,Bool.true_and,ite_true]
     rw [degree_tally]
     apply tally_ext
     intro a _
@@ -220,7 +224,7 @@ theorem wedges_graph_lower (L : List Nat) (g : Nat→Nat→Bool) (s : Nat→Nat)
       have hba : g b a=true := (symm a b).symm.trans hab
       have hd1 : 0<D a := Nat.lt_of_lt_of_le hd (of_decide_eq_true h1)
       have hd2 : 0<D b := Nat.lt_of_lt_of_le hd (of_decide_eq_true h2)
-      simp only [h,if_true,F,hab,hba]
+      simp only [h,ite_true,F,hab,hba]
       exact reciprocal_Nat hd1 hd2 (hs a ha h1) (hs b hb h2)
   have hx : 2*(Q*Y)≤2*X := by
     have hx1 : tally L (fun a=>tally L (fun b=>2*(if gHigh L g d a b then Q else 0))) ≤

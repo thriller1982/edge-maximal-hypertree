@@ -1,4 +1,8 @@
-import Locate
+module
+
+public import Locate
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -73,7 +77,7 @@ theorem no_old_at_wedge_locality {H : List Triple} {e : Triple} {x y : Nat} {s :
       have hend : (a :: b :: c :: r).getLast (by simp) = x := by
         have hxend : (y :: (t ++ [y])).getLast? = some y := by
           rw [← List.cons_append]
-          exact List.getLast?_concat (y::t)
+          exact List.getLast?_concat
         rw [he, List.getLast?_cons_cons] at hxend
         apply (List.getLast_eq_iff_getLast?_eq_some (by simp)).2
         simpa only [hyu, ← h] using hxend

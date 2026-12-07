@@ -1,6 +1,10 @@
-import UniqueList
-import BipartiteLift
-import PortReach
+module
+
+public import UniqueList
+public import BipartiteLift
+public import PortReach
+
+@[expose] public section
 
 namespace Hypertree
 
@@ -77,7 +81,7 @@ theorem flatmap_uniform_bound {α β:Type} {xs:List α} {F:α→List β} {k:Nat}
   induction xs with
   | nil => simp
   | cons a L ih =>
-    have ha:=h a (List.mem_cons_self ..)
+    have ha:=h a (List.mem_cons_self)
     have ht:=ih (fun b hb=>h b (List.mem_cons_of_mem _ hb))
     simp only [List.flatMap_cons,List.length_append,List.length_cons,Nat.succ_mul]
     omega
@@ -257,10 +261,10 @@ theorem cycleFree_gadgets {N P:Nat} {base:List Triple} {L:List Nat}
       cases s with
       | nil => simp [windows] at W
       | cons y s =>
-        exact List.not_mem_nil _ h.1.2
+        exact List.not_mem_nil h.1.2
   | cons i T ih =>
     obtain ⟨ne,nt⟩:=List.nodup_cons.mp nd
-    have hi:=B i (List.mem_cons_self ..)
+    have hi:=B i (List.mem_cons_self)
     have BT:∀ j∈T,j<P := fun j hj=>B j (List.mem_cons_of_mem _ hj)
     change CycleFree (gadgetEdges N P base i++T.flatMap (gadgetEdges N P base))
     apply cycleFree_append (hH:=gadget_cycleFree hi) (hK:=ih nt BT)
@@ -271,7 +275,7 @@ theorem cycleFree_gadgets {N P:Nat} {base:List Triple} {L:List Nat}
 theorem completeSeed_cycleFree {N P:Nat} {base:List Triple}
     (W:WellFormed (N+P) base) (F:CycleFree base) : CycleFree (completeSeed N P base) := by
   apply cycleFree_uniqueList
-  apply cycleFree_append (hH:=F) (hK:=cycleFree_gadgets (List.nodup_range P) (fun _ h=>List.mem_range.mp h))
+  apply cycleFree_append (hH:=F) (hK:=cycleFree_gadgets (List.nodup_range (n := P)) (fun _ h=>List.mem_range.mp h))
   intro a b h z
   obtain ⟨i,hi,hs⟩ := shadow_flatmap z
   exact separate_gadget_base (List.mem_range.mp hi) W a b h hs

@@ -1,4 +1,8 @@
-import Components
+module
+
+public import Components
+
+@[expose] public section
 
 namespace Hypertree
 open GraphCount
@@ -9,7 +13,7 @@ theorem length_le_mem {α : Type} [BEq α] [LawfulBEq α]
   | nil => simp
   | cons a l ih =>
     obtain ⟨hn,hl⟩ := List.nodup_cons.mp nd
-    have ha := sub a (List.mem_cons_self ..)
+    have ha := sub a (List.mem_cons_self)
     have htail := ih (K.erase a) hl (by
       intro x hx
       apply (List.mem_erase_of_ne (show x≠a from fun he=>hn (he ▸ hx))).2

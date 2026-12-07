@@ -1,4 +1,8 @@
-import PortDeck
+module
+
+public import PortDeck
+
+@[expose] public section
 
 namespace Hypertree.Portal
 
