@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived version below."
+type: software
+title: "The minimum size of edge-maximal 3-uniform hypertrees"
+authors:
+  - family-names: thriller1982
+    orcid: https://orcid.org/0009-0005-9968-512X
+version: 1.0.0
+date-released: '2026-12-07'
+doi: 10.5281/zenodo.24912949
+url: https://doi.org/10.5281/zenodo.24912949
+repository-code: https://github.com/thriller1982/edge-maximal-hypertree

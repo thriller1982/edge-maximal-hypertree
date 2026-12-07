@@ -61,3 +61,7 @@ BUILD-RESULTS.md 记录验收；logs/ 含原始输出。
 排版复现：安装 Tectonic（本次使用 0.17.0）、Noto Serif/Sans CJK SC 字体与
 Poppler，运行 ./build-papers.sh。PDF 和逐页 PNG 输出到 .paper-build。
 首次构建若缺少 TeX 缓存，Tectonic 需要获取公开 TeX 资源。
+
+## How to cite
+
+**thriller1982** ([ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X)). Cite the archived version via [DOI 10.5281/zenodo.24912949](https://doi.org/10.5281/zenodo.24912949) or use [CITATION.cff](CITATION.cff).
