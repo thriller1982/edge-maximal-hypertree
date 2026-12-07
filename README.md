@@ -8,8 +8,15 @@
 
 ## 作者、许可与文献版本 / Author, licenses and version mapping
 
-署名 / Author: **thriller1982**。项目代码 MIT；原创论文、文档及成品 PDF 使用
-CC BY 4.0。代码全文见 LICENSE，文件范围见 licenses/SCOPE.md；第三方工具保留各自许可。
+署名 / Author: **thriller1982**。
+
+本 `palomar` 分支提交快照中的第一方源码、原创文档、手稿（TeX）及 PDF 均按根目录 [MIT 许可](LICENSE) 发布。历史 `v1.0.0` 与 Zenodo 归档沿用各自的发布许可说明。
+
+### 第三方材料 / Third-party material
+
+- `runtime/python-3.12.10-embed-amd64.zip` 是未经修改的 CPython 3.12.10 Windows x64 嵌入式发行包。CPython 适用 Python Software Foundation License，发行包内组件各自适用随包提供的条款。
+- `licenses/PYTHON-PSF.txt` 是随附的 Python 上游许可及归属声明，记录 PSF、早期 Python 及相关第三方组件的条款。
+- `paper/paper-en.pdf` 和 `paper/paper-zh.pdf` 中嵌入的 Latin Modern 字体子集适用 [GUST Font License](https://ctan.org/pkg/lm)，Computer Modern 和 AMS Fonts 子集适用 [SIL Open Font License 1.1](https://ctan.org/tex-archive/fonts/amsfonts)。`paper/paper-zh.pdf` 中嵌入的 Noto Serif CJK 字体子集适用 [SIL Open Font License 1.1](https://github.com/notofonts/noto-cjk/blob/main/Serif/LICENSE)。
 
 - [Discrete Mathematics (2016) 正式版](https://doi.org/10.1016/j.disc.2016.01.004)：Conjecture 10。
 - [Szabó, DMGT (2016) 正式版](https://doi.org/10.7151/dmgt.1855)：同一命题为 Conjecture 21；

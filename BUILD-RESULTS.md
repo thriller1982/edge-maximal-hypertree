@@ -14,7 +14,7 @@ Revision: 2026-12-07. Author: **thriller1982**. Public release v1.0.0; the repor
 - PDF: Tectonic 0.17.0 and Poppler; both papers regenerated and visually
   inspected at 112 dpi, 10/10 English and 10/10 Chinese pages.
   No clipped, overlapping, missing or unreadable text observed.
-  Metadata and title pages match thriller1982; CC BY 4.0.
+  Metadata and title pages match thriller1982.
 - Logs: logs/clean-verify.txt, logs/build-papers.txt and logs/pdf-layout.txt.
 
 ## Native Windows acceptance
