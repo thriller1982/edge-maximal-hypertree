@@ -22,6 +22,7 @@ CC BY 4.0。全文和文件范围见 LICENSE；第三方工具保留各自许可
 
 thriller1982 (2026). *The minimum size of edge-maximal 3-uniform hypertrees*, v1.0.0.
 [GitHub Release v1.0.0](https://github.com/thriller1982/edge-maximal-hypertree/releases/tag/v1.0.0).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24912949.svg)](https://doi.org/10.5281/zenodo.24912949) [Zenodo version DOI: 10.5281/zenodo.24912949](https://doi.org/10.5281/zenodo.24912949).
 
 ## 从哪里读 / Entry points
 
